@@ -1,0 +1,13 @@
+{
+  "units": "USD and shares in millions",
+  "periods": [
+    { "quarter": "Q4 2024", "revenue": 5251, "processingServicesRevenue": 4260, "productRevenue": 991, "netIncome": 938, "dilutedShares": 571.4 },
+    { "quarter": "Q1 2025", "revenue": 5130, "processingServicesRevenue": 4045, "productRevenue": 1085, "netIncome": 851, "dilutedShares": 564.7 },
+    { "quarter": "Q2 2025", "revenue": 5516, "processingServicesRevenue": 4304, "productRevenue": 1212, "netIncome": 1026, "dilutedShares": 552.7 },
+    { "quarter": "Q3 2025", "revenue": 5263, "processingServicesRevenue": 4273, "productRevenue": 990, "netIncome": 792, "dilutedShares": 541.8 },
+    { "quarter": "Q4 2025", "revenue": 5284, "processingServicesRevenue": 4257, "productRevenue": 1027, "netIncome": 811, "dilutedShares": 537.0 },
+    { "quarter": "Q1 2026", "revenue": 5027, "processingServicesRevenue": 4070, "productRevenue": 957, "netIncome": 571, "dilutedShares": 535.4 },
+    { "quarter": "Q2 2026", "revenue": 5292, "processingServicesRevenue": 4292, "productRevenue": 1000, "netIncome": 627, "dilutedShares": 533.7 },
+    { "quarter": "Q3 2026", "revenue": 5196, "processingServicesRevenue": 4231, "productRevenue": 965, "netIncome": -5941, "dilutedShares": 531.8 }
+  ]
+}

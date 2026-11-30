@@ -20,6 +20,7 @@
             <button type="button" data-open-company="Starbucks">Starbucks</button>
             <button type="button" data-open-company="Nike">Nike</button>
             <button type="button" data-open-company="Meta">Meta</button>
+            <button type="button" data-open-company="Fiserv">Fiserv</button>
             <button type="button" data-open-company="Other">Earnings</button>
             <a href="./filings/">Filings</a>
         </div>
@@ -69,6 +70,13 @@
                     <span class="home-company-card__metric"><span>Latest quarterly revenue</span><strong data-home-revenue="Meta">—</strong><small data-home-quarter="Meta"></small></span>
                     <svg class="home-company-card__sparkline" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true"><polyline data-home-sparkline="Meta" /></svg>
                     <span class="home-company-card__tag">Social platforms &amp; technology</span>
+                </button>
+                <button type="button" class="home-company-card home-company-card--fiserv" data-open-company="Fiserv">
+                    <span class="home-company-card__top"><span class="home-company-card__mark home-company-card__mark--letter" aria-hidden="true">F</span></span>
+                    <span class="home-company-card__name">Fiserv</span>
+                    <span class="home-company-card__metric"><span>Latest quarterly revenue</span><strong data-home-revenue="Fiserv">—</strong><small data-home-quarter="Fiserv"></small></span>
+                    <svg class="home-company-card__sparkline" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true"><polyline data-home-sparkline="Fiserv" /></svg>
+                    <span class="home-company-card__tag">Payments &amp; financial technology</span>
                 </button>
             </div>
         </section>
@@ -141,6 +149,33 @@
                 <p class="coreweave-source">Cash flow and debt figures: <a href="./data/coreweave_cash_debt.json">quarterly data with source links</a>. Cash purchases of PP&amp;E exclude noncash equipment additions; borrowing proceeds do not fully explain changes in debt balances.</p>
             </div>
         </details>
+    </main>
+
+    <main class="fiserv-view is-hidden" data-app-view="fiserv">
+        <div class="other-company__body">
+            <section class="card coreweave-chart-card">
+                <h2>Diluted Shares</h2>
+                <p>Quarterly diluted weighted average shares, revenue per share and net income per share.</p>
+                <div class="chart-container"><canvas id="fiservDilutedShares" aria-label="Fiserv quarterly diluted shares with revenue and net income per share" role="img"></canvas></div>
+            </section>
+            <section class="card coreweave-chart-card">
+                <h2>Revenue / Net Income</h2>
+                <p>Quarterly revenue and net income attributable to Fiserv in USD millions.</p>
+                <div class="chart-container"><canvas id="fiservRevenueIncome" aria-label="Fiserv quarterly revenue and net income" role="img"></canvas></div>
+            </section>
+            <section class="card coreweave-chart-card">
+                <h2>Revenue Mix</h2>
+                <p>Quarterly processing and services revenue and product revenue in USD millions.</p>
+                <div class="chart-container"><canvas id="fiservRevenueMix" aria-label="Fiserv quarterly revenue split between processing and services and product" role="img"></canvas></div>
+            </section>
+            <section class="card coreweave-chart-card">
+                <h2>Revenue Mix %</h2>
+                <p>Each revenue line as a percentage of quarterly total revenue.</p>
+                <div class="chart-container"><canvas id="fiservRevenueMixPercentage" aria-label="Fiserv quarterly processing and services and product revenue percentages" role="img"></canvas></div>
+            </section>
+            <p class="meta-status" data-fiserv-status role="status"></p>
+            <p class="coreweave-source">Sources: FISV.ods, Sheet1, for Q1–Q3 2025 and Q1–Q3 2026; <a href="https://investors.fiserv.com/news-releases/news-release-details/fiserv-reports-fourth-quarter-and-full-year-2025-results" target="_blank" rel="noopener noreferrer">Fiserv Q4 2025 results</a> for standalone Q4 2024 and Q4 2025. Workbook Q4 columns are full year totals and are excluded. Q3 2026 includes a $6.45 billion goodwill impairment.</p>
+        </div>
     </main>
 
     <main class="meta-view is-hidden" data-app-view="meta">

@@ -96,6 +96,7 @@ let cachedDashboardData = null;
 let metaDataPromise = null;
 let coreweaveDataPromise = null;
 let coreweaveCashDebtPromise = null;
+let fiservDataPromise = null;
 let dynamicCharts = [];
 const chartInstances = {};
 let selectedCompany = 'Robinhood';
@@ -668,6 +669,12 @@ async function loadHomeCompanyCards() {
         document.querySelector('[data-home-quarter="Meta"]').textContent = latestMeta.Quarter;
         document.querySelector('[data-home-sparkline="Meta"]').setAttribute('points', sparklinePoints(meta.financials.map(row => row.Revenue)));
 
+        const fiserv = await getFiservData();
+        const latestFiserv = fiserv.periods.at(-1);
+        document.querySelector('[data-home-revenue="Fiserv"]').textContent = `$${(latestFiserv.revenue / 1000).toFixed(2)}B`;
+        document.querySelector('[data-home-quarter="Fiserv"]').textContent = latestFiserv.quarter;
+        document.querySelector('[data-home-sparkline="Fiserv"]').setAttribute('points', sparklinePoints(fiserv.periods.map(period => period.revenue)));
+
     } catch (error) {
         console.warn('Could not load home company financials', error);
     }
@@ -679,6 +686,97 @@ function getCoreWeaveData() {
         throw error;
     });
     return coreweaveDataPromise;
+}
+
+function getFiservData() {
+    if (!fiservDataPromise) fiservDataPromise = loadJson('./data/fiserv.json').catch(error => {
+        fiservDataPromise = null;
+        throw error;
+    });
+    return fiservDataPromise;
+}
+
+async function loadFiservDashboard() {
+    const status = document.querySelector('[data-fiserv-status]');
+    try {
+        const { periods } = await getFiservData();
+        if (selectedCompany !== 'Fiserv' || activeView === 'home') return;
+        const labels = periods.map(period => period.quarter);
+        activeRenderChartId = null;
+        clearChart('fiservRevenueIncome');
+        createChart(getChartContext('fiservRevenueIncome'), {
+            type: 'bar',
+            data: { labels, datasets: [
+                { label: 'Revenue', data: periods.map(period => period.revenue), backgroundColor: 'hsla(220, 85%, 45%, 0.7)' },
+                { label: 'Net Income', data: periods.map(period => period.netIncome), backgroundColor: periods.map(period => period.netIncome < 0 ? 'rgba(255, 107, 107, 0.75)' : 'hsla(120, 65%, 40%, 0.7)') }
+            ] },
+            options: withDarkChartDefaults({
+                plugins: { legend: { display: true } },
+                scales: { y: { title: { display: true, text: 'USD millions' } } }
+            })
+        });
+
+        clearChart('fiservDilutedShares');
+        createChart(getChartContext('fiservDilutedShares'), {
+            type: 'bar',
+            data: { labels, datasets: [
+                { label: 'Diluted Shares', data: periods.map(period => period.dilutedShares), backgroundColor: 'hsla(220, 85%, 45%, 0.7)', yAxisID: 'yShares' },
+                { label: 'Revenue per Share', type: 'line', data: periods.map(period => period.revenue / period.dilutedShares), borderColor: '#00C805', backgroundColor: '#00C805', fill: false, tension: 0.3, yAxisID: 'yPerShare' },
+                { label: 'Net Income per Share', type: 'line', data: periods.map(period => period.netIncome / period.dilutedShares), borderColor: 'rgba(255, 159, 64, 0.9)', backgroundColor: 'rgba(255, 159, 64, 0.9)', fill: false, tension: 0.3, yAxisID: 'yPerShare' }
+            ] },
+            options: withDarkChartDefaults({
+                plugins: { legend: { display: true } },
+                scales: {
+                    yShares: { type: 'linear', position: 'left', title: { display: true, text: 'Diluted Shares (M)' }, min: 0 },
+                    yPerShare: { type: 'linear', position: 'right', title: { display: true, text: 'Per Share ($)' }, grid: { drawOnChartArea: false } }
+                }
+            })
+        });
+
+        const revenueLines = [
+            { key: 'processingServicesRevenue', label: 'Processing and services', color: 'hsla(220, 85%, 45%, 0.7)' },
+            { key: 'productRevenue', label: 'Product', color: 'hsla(120, 65%, 40%, 0.7)' }
+        ];
+        clearChart('fiservRevenueMix');
+        createChart(getChartContext('fiservRevenueMix'), {
+            type: 'bar',
+            data: { labels, datasets: revenueLines.map(line => ({
+                label: line.label,
+                data: periods.map(period => period[line.key]),
+                backgroundColor: line.color
+            })) },
+            options: withDarkChartDefaults({
+                plugins: { legend: { display: true } },
+                scales: {
+                    x: { stacked: true },
+                    y: { stacked: true, min: 0, title: { display: true, text: 'Revenue ($M)' } }
+                }
+            })
+        });
+
+        clearChart('fiservRevenueMixPercentage');
+        createChart(getChartContext('fiservRevenueMixPercentage'), {
+            type: 'bar',
+            data: { labels, datasets: revenueLines.map(line => ({
+                label: line.label,
+                data: periods.map(period => period[line.key] / period.revenue * 100),
+                backgroundColor: line.color
+            })) },
+            options: withDarkChartDefaults({
+                plugins: {
+                    legend: { display: true },
+                    tooltip: { callbacks: { label: context => `${context.dataset.label}: ${context.parsed.y.toFixed(1)}%` } }
+                },
+                scales: {
+                    x: { stacked: true },
+                    y: { stacked: true, min: 0, max: 100, title: { display: true, text: 'Revenue Mix (%)' }, ticks: { callback: value => `${value}%` } }
+                }
+            })
+        });
+        status.textContent = '';
+    } catch (error) {
+        status.textContent = `Fiserv earnings could not load: ${error.message}`;
+    }
 }
 
 function getCoreWeaveCashDebtData() {
@@ -1491,7 +1589,7 @@ function updateCompanyVisibility() {
         Meta: './src/assets/meta.svg'
     }[selectedCompany];
     if (logo) companyLogo.src = logo;
-    companyLogo.classList.toggle('is-hidden', selectedCompany === 'Other');
+    companyLogo.classList.toggle('is-hidden', selectedCompany === 'Other' || selectedCompany === 'Fiserv');
     companyLogo.classList.toggle('meta-logo', selectedCompany === 'Meta');
     updateRobinhoodSections();
 
@@ -1501,7 +1599,7 @@ function updateCompanyVisibility() {
 }
 
 function updateViewVisibility() {
-    const visibleView = activeView === 'home' ? 'home' : selectedCompany === 'Meta' ? 'meta' : selectedCompany === 'Other' ? 'other' : selectedCompany === 'Nike' ? activeView : 'dashboard';
+    const visibleView = activeView === 'home' ? 'home' : selectedCompany === 'Meta' ? 'meta' : selectedCompany === 'Fiserv' ? 'fiserv' : selectedCompany === 'Other' ? 'other' : selectedCompany === 'Nike' ? activeView : 'dashboard';
 
     document.querySelector('[data-dashboard-controls]').classList.toggle('is-hidden', activeView === 'home');
     document.querySelectorAll('[data-app-view]').forEach(view => {
@@ -1555,6 +1653,8 @@ function setupCompanyTabs() {
             window.scrollTo(0, 0);
             if (selectedCompany === 'Other') {
                 if (document.querySelector('[data-other-company="CoreWeave"]').open) loadCoreWeaveDashboard();
+            } else if (selectedCompany === 'Fiserv') {
+                loadFiservDashboard();
             } else if (selectedCompany !== 'Robinhood' && selectedCompany !== 'Meta') {
                 loadChartData().catch(showDashboardError);
             } else if (selectedCompany === 'Meta') {
