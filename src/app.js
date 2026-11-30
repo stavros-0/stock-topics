@@ -175,10 +175,9 @@ function setupRobinhoodSections() {
     backButton.textContent = '← All Robinhood topics';
     sectionContainer.className = 'robinhood-sections is-hidden';
 
-    const groups = robinhoodSections.map((section, index) => {
+    const groups = robinhoodSections.map(section => {
         const button = document.createElement('button');
         const isTransactionVolumes = section.preview.kind === 'transactionVolumes';
-        const number = document.createElement('span');
         const title = document.createElement('span');
         const metric = document.createElement('span');
         const metricLabel = document.createElement('span');
@@ -193,8 +192,6 @@ function setupRobinhoodSections() {
 
         button.type = 'button';
         button.className = 'robinhood-group-card';
-        number.className = 'robinhood-group-card__number';
-        number.textContent = String(index + 1).padStart(2, '0');
         title.className = 'robinhood-group-card__title';
         title.textContent = section.title;
         metric.className = 'robinhood-group-card__metric';
@@ -226,7 +223,7 @@ function setupRobinhoodSections() {
         arrow.className = 'robinhood-group-card__arrow';
         arrow.textContent = '↗';
         arrow.setAttribute('aria-hidden', 'true');
-        button.append(number, title, metric);
+        button.append(title, metric);
         if (!isTransactionVolumes) button.append(sparkline);
         button.append(arrow);
         groupCards.append(button);
@@ -1485,7 +1482,7 @@ function setupChartPeriodControls() {
 }
 
 function updateCompanyVisibility() {
-    document.querySelector('[data-current-company]').textContent = selectedCompany;
+    document.querySelector('[data-current-company]').textContent = selectedCompany === 'Other' ? 'Earnings' : selectedCompany;
     const companyLogo = document.querySelector('[data-company-logo]');
     const logo = {
         Robinhood: './src/assets/robinhood.svg',

@@ -167,13 +167,6 @@ body {
     filter: none;
 }
 
-.home-company-card__index {
-    color: #A3AAA0;
-    font-family: "Menlo", "Consolas", monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-}
-
 .home-company-card__name {
     margin-bottom: 7px;
     font-family: "Iowan Old Style", "Baskerville", Georgia, serif;
@@ -543,16 +536,10 @@ body {
     outline-offset: -2px;
 }
 
-.robinhood-group-card__number {
-    grid-column: 1;
-    color: var(--text-dim);
-    font-family: "Menlo", "Consolas", monospace;
-    font-size: 0.68rem;
-}
-
 .robinhood-group-card__title {
-    grid-column: 1 / -1;
-    align-self: end;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
     margin: 0;
     font-family: "Iowan Old Style", "Baskerville", Georgia, serif;
     font-size: 1.4rem;
