@@ -11,6 +11,7 @@ CoreWeave cash flow rows in `data/coreweave.json` carry a `cashFlowBasis` field.
 The CoreWeave cash flow and debt charts use `data/coreweave_cash_debt.json`, with a direct source link for each quarter. Cash flow values are standalone three-month figures, including Q2 values taken from the quarterly columns in earnings releases. The funding gap is operating cash flow less cash purchases of property and equipment; net debt proceeds are debt issuance proceeds less repayments. These do not reconcile one-for-one because other investing and financing cash flows, noncash equipment additions, and debt accounting also affect balances. Debt balances are quarter-end carrying amounts; cash excludes restricted cash, and lease liabilities are separate. The recourse/non-recourse split is shown only for Q4 2025, Q2 2026, and Q3 2026, where it is separately reported in the cited balance sheets. Interest expense is plotted as an expense and as a percentage of revenue, not as cash interest paid.
 
 The CoreWeave wordmark SVG comes from CoreWeave's official website; its dark wordmark paths are shown in the site's light text color for contrast.
+The Fiserv wordmark SVG comes from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fiserv_Logo.svg) and keeps its orange brand color.
 
 ## Starbucks Cost Changes
 

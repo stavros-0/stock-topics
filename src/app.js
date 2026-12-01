@@ -774,6 +774,7 @@ async function loadFiservDashboard() {
             })
         });
         status.textContent = '';
+        document.getElementById('dashboardError')?.remove();
     } catch (error) {
         status.textContent = `Fiserv earnings could not load: ${error.message}`;
     }
@@ -1586,11 +1587,13 @@ function updateCompanyVisibility() {
         Robinhood: './src/assets/robinhood.svg',
         Starbucks: './src/assets/starbucks.svg',
         Nike: './src/assets/nike.svg',
-        Meta: './src/assets/meta.svg'
+        Meta: './src/assets/meta.svg',
+        Fiserv: './src/assets/fiserv.svg'
     }[selectedCompany];
     if (logo) companyLogo.src = logo;
-    companyLogo.classList.toggle('is-hidden', selectedCompany === 'Other' || selectedCompany === 'Fiserv');
+    companyLogo.classList.toggle('is-hidden', selectedCompany === 'Other');
     companyLogo.classList.toggle('meta-logo', selectedCompany === 'Meta');
+    companyLogo.classList.toggle('fiserv-logo', selectedCompany === 'Fiserv');
     updateRobinhoodSections();
 
     document.querySelectorAll('[data-company-only]').forEach(element => {
@@ -1826,6 +1829,7 @@ function renderNikeThemes(data) {
 }
 
 async function loadChartData(chartId = null) {
+    if (!['Robinhood', 'Starbucks', 'Nike'].includes(selectedCompany)) return;
     const companyAtStart = selectedCompany;
     activeRenderChartId = chartId;
 
@@ -1834,11 +1838,15 @@ async function loadChartData(chartId = null) {
     }
 
     const { monthly_metrics, stock_prices, financials, credit_card, nike_product_roadmap, nike_q1_27_themes } = await getDashboardData();
-    if (selectedCompany !== companyAtStart || companyAtStart === 'Meta') {
+    if (selectedCompany !== companyAtStart) {
         activeRenderChartId = null;
         return;
     }
     const companyData = financials.find(company => company.Company === selectedCompany);
+    if (!companyData) {
+        activeRenderChartId = null;
+        throw new Error(`No financial data for ${selectedCompany}`);
+    }
     const companyBaseFinancials = companyData.Financials;
     const isRobinhood = selectedCompany === 'Robinhood';
 
