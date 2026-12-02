@@ -82,6 +82,15 @@ class FilingViewerTests(unittest.TestCase):
         self.assertEqual(len(result["filings"]), 2)
         self.assertEqual((result["filings"][1]["fiscalYear"], result["filings"][1]["fiscalQuarter"]), (1996, 1))
 
+    def test_full_text_search_deduplicates_matching_6k_documents(self):
+        hit = lambda accession: {"_source": {"adsh": accession, "ciks": ["0001434754"], "form": "6-K"}}
+        page = {"hits": {"total": {"value": 3}, "hits": [hit("0001317861-26-000001"), hit("0001317861-26-000001"), hit("0001317861-26-000002")]}}
+        with patch.object(server, "sec_json", return_value=page) as get:
+            result = server.full_text_search("1434754", '"financial results"')
+        self.assertEqual(result["accessions"], ["0001317861-26-000001", "0001317861-26-000002"])
+        self.assertIn("forms=6-K", get.call_args.args[0])
+        self.assertIn("ciks=0001434754", get.call_args.args[0])
+
     def test_archive_is_localized_and_available_offline(self):
         accession = "0000320187-26-000001"
         html = b'<html><img src="chart.png"><a href="https://www.sec.gov/Archives/edgar/data/320187/000032018726000001/note.htm">Notes</a><table><tr><td>$123</td></tr></table></html>'

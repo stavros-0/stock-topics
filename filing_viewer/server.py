@@ -23,6 +23,7 @@ CACHE = ROOT / "cache"
 STATIC = ROOT.parent / "filings"
 SEC_DATA = "https://data.sec.gov"
 SEC_WWW = "https://www.sec.gov"
+SEC_EFTS = "https://efts.sec.gov/LATEST/search-index"
 MIN_REQUEST_INTERVAL = 0.25
 _request_lock = threading.Lock()
 _last_request = 0.0
@@ -249,6 +250,31 @@ def submissions(cik):
     return {"cik": int(cik), "name": base.get("name", ""), "tickers": base.get("tickers", []), "fiscalYearEnd": fye, "filings": result}
 
 
+def full_text_search(cik, query):
+    if not re.fullmatch(r"\d{1,10}", cik):
+        raise SecError("A valid CIK is required")
+    if not query.strip() or len(query) > 120:
+        raise SecError("Enter a search phrase of up to 120 characters")
+    padded = f"{int(cik):010d}"
+    accessions = set()
+    for offset in range(0, 1000, 100):
+        params = urllib.parse.urlencode({"q": query, "forms": "6-K", "ciks": padded, "from": offset})
+        # The encoded query is a stable cache key across server restarts.
+        key = f"{urllib.parse.quote(query, safe='')}_{offset}.json"
+        data = sec_json(f"{SEC_EFTS}?{params}", CACHE / "full_text" / padded / key, 86400)
+        hits = data.get("hits", {}).get("hits")
+        if not isinstance(hits, list):
+            raise SecError("Invalid SEC full text search results")
+        for hit in hits:
+            source = hit.get("_source", {})
+            accession = source.get("adsh") or hit.get("_id", "").split(":")[0]
+            if padded in source.get("ciks", []) and source.get("form") == "6-K" and re.fullmatch(r"\d{10}-\d{2}-\d{6}", accession):
+                accessions.add(accession)
+        if len(hits) < 100 or offset + len(hits) >= data.get("hits", {}).get("total", {}).get("value", 0):
+            return {"accessions": sorted(accessions), "query": query, "truncated": False}
+    return {"accessions": sorted(accessions), "query": query, "truncated": True}
+
+
 def archive_url(cik, accession, path):
     if not re.fullmatch(r"\d{1,10}", cik) or not re.fullmatch(r"\d{10}-\d{2}-\d{6}", accession):
         raise SecError("Invalid filing identifier")
@@ -366,6 +392,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not re.fullmatch(r"\d{1,10}", cik):
                     raise SecError("A valid CIK is required")
                 return self.send_data(json_bytes(submissions(cik)), "application/json; charset=utf-8")
+            if path == "/api/full-text":
+                return self.send_data(json_bytes(full_text_search(query.get("cik", [""])[0], query.get("q", [""])[0])), "application/json; charset=utf-8")
             match = re.fullmatch(r"/archive/(\d{1,10})/(\d{10}-\d{2}-\d{6})/(.+)", path)
             if match:
                 cik, accession, name = match.groups()

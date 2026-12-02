@@ -25,6 +25,11 @@
           <label class="eyebrow" for="form-filter">FILING TYPE</label>
           <select id="form-filter"><option value="periodic">10-Q + 10-K (quarterly reading)</option><option value="all">All filing types</option></select>
         </section>
+        <section class="side-section" id="full-text-section" hidden>
+          <label class="eyebrow" for="full-text-query">SEARCH WITHIN 6-K FILINGS</label>
+          <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="full-text-query" value="&quot;financial results&quot;" placeholder="EDGAR full text phrase"><button id="full-text-search" type="button">Search</button></div>
+          <p class="hint">Matches the text of filings and exhibits. Try another phrase if needed.</p>
+        </section>
         <section class="side-section">
           <div class="section-head"><span class="eyebrow">FISCAL QUARTER</span><span class="help-dot" title="Quarters are based on the company's fiscal year end, using the reported period end date. Annual 10-K filings represent Q4.">?</span></div>
           <div class="segmented" id="quarter-filter" aria-label="Fiscal quarter"><button data-quarter="all" class="active">All</button><button data-quarter="1">Q1</button><button data-quarter="2">Q2</button><button data-quarter="3">Q3</button><button data-quarter="4">Q4</button></div>

@@ -2,6 +2,8 @@
 
 The hosted filing viewer calls this Worker for SEC filer search, filing metadata, and original filing documents. The Worker caches SEC responses as objects in a private R2 bucket.
 
+Foreign issuer earnings search uses the SEC EDGAR full text endpoint for matching 6-K filings. The default phrase is `"financial results"`; visitors can change it in the filing sidebar. Results are cached for one day and each 100-hit page counts toward the SEC download quota.
+
 1. Create an R2 bucket named `stock-topics-filings`. If using another name, update `bucket_name` in `wrangler.toml`. Set `ALLOWED_ORIGIN` to the exact origin of the hosted site.
 2. From this directory, run `npx wrangler login`, then `npx wrangler deploy`. Run `npx wrangler secret put SEC_USER_AGENT` and enter your real name and email. Setting the secret deploys a new Worker version.
 3. Set `window.FILINGS_API_BASE` in `../../filings/config.js` to the deployed Worker URL, then publish the site. Until this is set, hosted search stays disabled.

@@ -2,6 +2,7 @@ import investors from "../../investor_managers.json" with { type: "json" };
 
 const DATA = "https://data.sec.gov";
 const WWW = "https://www.sec.gov";
+const EFTS = "https://efts.sec.gov/LATEST/search-index";
 const DAY = 86400;
 const CSP = "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data:; object-src 'none'; script-src 'none'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'";
 
@@ -192,6 +193,28 @@ async function submissions(env, cik) {
   return { cik: Number(cik), name: base.name || "", tickers: base.tickers || [], fiscalYearEnd: base.fiscalYearEnd || "1231", filings };
 }
 
+async function fullTextSearch(env, cik, query) {
+  if (!/^\d{1,10}$/.test(cik)) throw new SecError("A valid CIK is required", 400);
+  if (!query.trim() || query.length > 120) throw new SecError("Enter a search phrase of up to 120 characters", 400);
+  const accessions = new Set();
+  const padded = cik.padStart(10, "0");
+  const params = new URLSearchParams({ q: query, forms: "6-K", ciks: padded });
+  for (let offset = 0; offset < 1000; offset += 100) {
+    params.set("from", String(offset));
+    const data = await secJson(env, `full-text/${padded}/${encodeURIComponent(query)}/${offset}.json`, `${EFTS}?${params}`, DAY);
+    const hits = data.hits?.hits;
+    if (!Array.isArray(hits)) throw new SecError("Invalid SEC full text search results");
+    for (const hit of hits) {
+      const accession = hit._source?.adsh || hit._id?.split(":")[0];
+      if (hit._source?.ciks?.includes(padded) && hit._source?.form === "6-K" && /^\d{10}-\d{2}-\d{6}$/.test(accession || "")) accessions.add(accession);
+    }
+    if (hits.length < 100 || offset + hits.length >= (data.hits?.total?.value || 0)) {
+      return { accessions: [...accessions], query, truncated: false };
+    }
+  }
+  return { accessions: [...accessions], query, truncated: true };
+}
+
 function archiveTarget(pathname) {
   const match = pathname.match(/^\/archive\/(\d{1,10})\/(\d{10}-\d{2}-\d{6})\/(.+)$/);
   if (!match) throw new SecError("Invalid archive path", 400);
@@ -259,7 +282,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...headers, "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" } });
     if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, headers);
     try {
-      const isSearch = url.pathname === "/api/companies" || url.pathname === "/api/filings";
+      const isSearch = ["/api/companies", "/api/filings", "/api/full-text"].includes(url.pathname);
       const isArchive = url.pathname.startsWith("/archive/");
       if (isSearch || isArchive) {
         const client = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -283,6 +306,7 @@ export default {
         }
       }
       if (url.pathname === "/api/companies") return json(await companySearch(env, url.searchParams.get("q") || ""), 200, headers);
+      if (url.pathname === "/api/full-text") return json(await fullTextSearch(env, url.searchParams.get("cik") || "", url.searchParams.get("q") || ""), 200, headers);
       if (url.pathname === "/api/filings") {
         const cik = url.searchParams.get("cik") || "";
         if (!/^\d{1,10}$/.test(cik)) throw new SecError("A valid CIK is required", 400);

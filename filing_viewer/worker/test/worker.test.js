@@ -67,6 +67,29 @@ test("filings API joins older submission files and caches SEC responses", async 
   } finally { globalThis.fetch = previousFetch; }
 });
 
+test("full text search pages through SEC hits and deduplicates 6-K accessions", async () => {
+  const env = environment();
+  const previousFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async url => {
+    calls.push(new URL(url));
+    const offset = Number(new URL(url).searchParams.get("from"));
+    const hit = accession => ({ _source: { adsh: accession, ciks: ["0001434754"], form: "6-K" } });
+    const hits = offset === 0 ? Array.from({ length: 100 }, () => hit("0001317861-26-000001")) : [hit("0001317861-26-000002")];
+    return Response.json({ hits: { total: { value: 101 }, hits } });
+  };
+  try {
+    const request = new Request('https://worker.example/api/full-text?cik=1434754&q=%22financial%20results%22');
+    const result = await (await worker.fetch(request, env)).json();
+    assert.deepEqual(result.accessions.sort(), ["0001317861-26-000001", "0001317861-26-000002"]);
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0].searchParams.get("forms"), "6-K");
+    assert.equal(calls[0].searchParams.get("ciks"), "0001434754");
+    await worker.fetch(request, env);
+    assert.equal(calls.length, 2);
+  } finally { globalThis.fetch = previousFetch; }
+});
+
 test("archive rejects traversal and serves cached localized HTML", async () => {
   const env = environment();
   const previousFetch = globalThis.fetch;

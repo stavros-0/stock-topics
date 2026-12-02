@@ -1,9 +1,9 @@
 const $ = (selector) => document.querySelector(selector);
 const configuredBase = window.FILINGS_API_BASE;
 const localServer = ["127.0.0.1", "localhost"].includes(location.hostname) && location.port === "8765";
-const API_BASE = typeof configuredBase === "string" ? configuredBase.replace(/\/$/, "") : localServer ? location.origin : null;
+const API_BASE = localServer ? location.origin : typeof configuredBase === "string" ? configuredBase.replace(/\/$/, "") : null;
 const apiUrl = (path) => `${API_BASE || ""}${path}`;
-const state = { cik: null, company: null, filings: [], quarter: "all", form: "periodic", years: null, open: [], observer: null, generation: 0 };
+const state = { cik: null, company: null, filings: [], quarter: "all", form: "periodic", years: null, open: [], observer: null, generation: 0, fullTextMatches: null };
 const track = $("#viewer-track");
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -30,7 +30,8 @@ function getMatches() {
   const to = $("#date-to").value;
   return state.filings.filter(filing => {
     if (state.form === "periodic" && !["10-Q", "10-K"].includes(filing.form)) return false;
-    if (state.form !== "periodic" && state.form !== "all" && filing.form !== state.form) return false;
+    if (state.form === "earnings6k" && (filing.form !== "6-K" || !state.fullTextMatches?.has(filing.accession))) return false;
+    if (!["periodic", "all", "earnings6k"].includes(state.form) && filing.form !== state.form) return false;
     if (state.quarter !== "all" && filing.fiscalQuarter !== Number(state.quarter)) return false;
     if (state.years && !state.years.has(filing.fiscalYear)) return false;
     if (from && filing.filingDate < from) return false;
@@ -80,8 +81,9 @@ function updateYears() {
 function updateFilters() {
   const forms = [...new Set(state.filings.map(f => f.form).filter(Boolean))].sort();
   const select = $("#form-filter");
-  select.innerHTML = '<option value="periodic">10-Q + 10-K (quarterly reading)</option><option value="all">All filing types</option>' + forms.map(form => `<option value="${escapeHtml(form)}">${escapeHtml(form)}</option>`).join("");
+  select.innerHTML = '<option value="periodic">10-Q + 10-K (quarterly reading)</option>' + (forms.includes("6-K") ? '<option value="earnings6k">6-K earnings (EDGAR full text)</option>' : "") + '<option value="all">All filing types</option>' + forms.map(form => `<option value="${escapeHtml(form)}">${escapeHtml(form)}</option>`).join("");
   select.value = state.form;
+  $("#full-text-section").hidden = state.form !== "earnings6k";
   $("#quarter-filter").querySelectorAll("button").forEach(button => button.classList.toggle("active", button.dataset.quarter === state.quarter));
   updateYears();
   const fye = state.company?.fiscalYearEnd;
@@ -215,6 +217,7 @@ async function loadCompany(cik, preferredForm = null) {
   state.filings = [];
   state.years = null;
   state.open = [];
+  state.fullTextMatches = null;
   showNotice("");
   empty("Loading SEC filing index", "This includes the company's full available filing history.");
   try {
@@ -226,11 +229,15 @@ async function loadCompany(cik, preferredForm = null) {
     $("#company-search").value = ticker === "CIK" ? company.cik : ticker;
     $("#company-card").innerHTML = `<div class="company-monogram">${escapeHtml((ticker[0] || "C").toUpperCase())}</div><div><strong>${escapeHtml(company.name)}</strong><small>${escapeHtml(ticker)} · CIK ${String(company.cik).padStart(10, "0")}</small></div>`;
     $("#company-card").hidden = false;
-    const selection = latestFiling(company.filings);
+    const foreign = company.filings.some(filing => filing.form === "6-K") &&
+      (company.filings.some(filing => filing.form === "20-F") || !company.filings.some(filing => ["10-Q", "10-K"].includes(filing.form)));
+    if (foreign && !preferredForm) await searchFullText(generation, false);
+    if (generation !== state.generation) return;
+    const selection = latestFiling(foreign ? company.filings.filter(filing => state.fullTextMatches?.has(filing.accession)) : company.filings);
     const preferredFiling = preferredForm ? company.filings.find(filing => filing.form === preferredForm) : null;
     const initialFiling = preferredFiling || selection.filing;
-    state.form = preferredFiling ? preferredForm : selection.periodic ? "periodic" : "all";
-    state.quarter = preferredFiling ? "all" : selection.periodic ? String(selection.filing.fiscalQuarter) : "all";
+    state.form = preferredFiling ? preferredForm : foreign ? "earnings6k" : selection.periodic ? "periodic" : "all";
+    state.quarter = preferredFiling || foreign ? "all" : selection.periodic ? String(selection.filing.fiscalQuarter) : "all";
     state.years = initialFiling?.fiscalYear ? new Set([initialFiling.fiscalYear]) : null;
     state.open = initialFiling ? [initialFiling] : [];
     updateFilters();
@@ -240,6 +247,25 @@ async function loadCompany(cik, preferredForm = null) {
     empty("Could not load SEC filings", error.message);
     showNotice(error.message);
   }
+}
+
+async function searchFullText(generation = state.generation, render = true) {
+  const query = $("#full-text-query").value.trim();
+  if (!query) { showNotice("Enter a phrase to search SEC filings."); return; }
+  $("#full-text-search").disabled = true;
+  showNotice("Searching EDGAR full text for 6-K filings…");
+  try {
+    const result = await getJson(`/api/full-text?cik=${encodeURIComponent(state.cik)}&q=${encodeURIComponent(query)}`);
+    if (generation !== state.generation) return;
+    state.fullTextMatches = new Set(result.accessions);
+    if (render && state.form === "earnings6k") applyFilters();
+    if (result.truncated) showNotice("EDGAR returned too many matches. Try a more specific phrase.");
+  } catch (error) {
+    if (generation !== state.generation) return;
+    state.fullTextMatches = null;
+    if (render && state.form === "earnings6k") applyFilters();
+    showNotice(`EDGAR full text search failed: ${error.message}`);
+  } finally { if (generation === state.generation) $("#full-text-search").disabled = false; }
 }
 
 async function searchCompany(query) {
@@ -288,7 +314,14 @@ $("#company-results").addEventListener("click", event => {
   syncSidebarButtons();
   loadCompany(button.dataset.cik, button.dataset.form || null);
 });
-$("#form-filter").addEventListener("change", event => { state.form = event.target.value; applyFilters(); });
+$("#form-filter").addEventListener("change", event => {
+  state.form = event.target.value;
+  updateFilters();
+  if (state.form === "earnings6k" && !state.fullTextMatches) searchFullText();
+  else applyFilters();
+});
+$("#full-text-search").addEventListener("click", () => searchFullText());
+$("#full-text-query").addEventListener("keydown", event => { if (event.key === "Enter") searchFullText(); });
 $("#quarter-filter").addEventListener("click", event => {
   const button = event.target.closest("button[data-quarter]");
   if (!button) return;
