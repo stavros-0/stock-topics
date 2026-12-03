@@ -1,0 +1,14 @@
+{
+  "units": "USD millions",
+  "nineMonths2026": { "availableDays": 12144, "vesselOpex": 71.883, "gna": 21.655 },
+  "periods": [
+    { "quarter": "Q4 2024", "revenue": 74.520, "tce": 16521, "availableDays": 4186, "vesselOpex": 21.315, "gna": 6.966, "operatingCashFlow": 29.5 },
+    { "quarter": "Q1 2025", "revenue": 67.215, "tce": 14655, "availableDays": 4103, "vesselOpex": 23.868, "gna": 6.657, "operatingCashFlow": 29.9 },
+    { "quarter": "Q2 2025", "revenue": 68.689, "tce": 14857, "availableDays": 4133, "vesselOpex": 28.107, "gna": 7.696, "operatingCashFlow": 19.125 },
+    { "quarter": "Q3 2025", "revenue": 76.280, "tce": 15507, "availableDays": 4239, "vesselOpex": 21.844, "gna": 7.543, "operatingCashFlow": 20.106 },
+    { "quarter": "Q4 2025", "revenue": 75.947, "tce": 17050, "availableDays": 4048, "vesselOpex": 23.528, "gna": 7.957, "operatingCashFlow": 33.161 },
+    { "quarter": "Q1 2026", "revenue": 77.780, "tce": 17095, "availableDays": 4050, "vesselOpex": 21.152, "gna": 7.220, "operatingCashFlow": 35.2 },
+    { "quarter": "Q2 2026", "revenue": 91.221, "tce": 20642, "availableDays": 4021, "vesselOpex": 25.461, "gna": 7.129, "operatingCashFlow": 42.683 },
+    { "quarter": "Q3 2026", "revenue": 95.030, "tce": 21235, "availableDays": 4073, "vesselOpex": 25.270, "gna": 7.307, "operatingCashFlow": 58.313 }
+  ]
+}

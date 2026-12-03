@@ -680,6 +680,20 @@ async function loadHomeCompanyCards() {
     }
 }
 
+async function loadSafeBulkersHomeCard() {
+    try {
+        const { periods } = await loadJson('./data/safe_bulkers.json');
+        const latest = periods.at(-1);
+        if (!latest) return;
+
+        document.querySelector('[data-home-revenue="Safe Bulkers"]').textContent = `$${latest.revenue.toFixed(2)}M`;
+        document.querySelector('[data-home-quarter="Safe Bulkers"]').textContent = latest.quarter;
+        document.querySelector('[data-home-sparkline="Safe Bulkers"]').setAttribute('points', sparklinePoints(periods.map(period => period.revenue)));
+    } catch (error) {
+        console.warn('Could not load Safe Bulkers home card', error);
+    }
+}
+
 function getCoreWeaveData() {
     if (!coreweaveDataPromise) coreweaveDataPromise = loadJson('./data/coreweave.json').catch(error => {
         coreweaveDataPromise = null;
@@ -1588,12 +1602,14 @@ function updateCompanyVisibility() {
         Starbucks: './src/assets/starbucks.svg',
         Nike: './src/assets/nike.svg',
         Meta: './src/assets/meta.svg',
-        Fiserv: './src/assets/fiserv.svg'
+        Fiserv: './src/assets/fiserv.svg',
+        'Safe Bulkers': './src/assets/safe-bulkers.png'
     }[selectedCompany];
     if (logo) companyLogo.src = logo;
     companyLogo.classList.toggle('is-hidden', selectedCompany === 'Other');
     companyLogo.classList.toggle('meta-logo', selectedCompany === 'Meta');
     companyLogo.classList.toggle('fiserv-logo', selectedCompany === 'Fiserv');
+    companyLogo.classList.toggle('sb-logo', selectedCompany === 'Safe Bulkers');
     updateRobinhoodSections();
 
     document.querySelectorAll('[data-company-only]').forEach(element => {
@@ -1602,7 +1618,7 @@ function updateCompanyVisibility() {
 }
 
 function updateViewVisibility() {
-    const visibleView = activeView === 'home' ? 'home' : selectedCompany === 'Meta' ? 'meta' : selectedCompany === 'Fiserv' ? 'fiserv' : selectedCompany === 'Other' ? 'other' : selectedCompany === 'Nike' ? activeView : 'dashboard';
+    const visibleView = activeView === 'home' ? 'home' : selectedCompany === 'Meta' ? 'meta' : selectedCompany === 'Fiserv' ? 'fiserv' : selectedCompany === 'Safe Bulkers' ? 'safe-bulkers' : selectedCompany === 'Other' ? 'other' : selectedCompany === 'Nike' ? activeView : 'dashboard';
 
     document.querySelector('[data-dashboard-controls]').classList.toggle('is-hidden', activeView === 'home');
     document.querySelectorAll('[data-app-view]').forEach(view => {
@@ -1656,6 +1672,8 @@ function setupCompanyTabs() {
             window.scrollTo(0, 0);
             if (selectedCompany === 'Other') {
                 if (document.querySelector('[data-other-company="CoreWeave"]').open) loadCoreWeaveDashboard();
+            } else if (selectedCompany === 'Safe Bulkers') {
+                // The valuation page manages its own inputs and chart.
             } else if (selectedCompany === 'Fiserv') {
                 loadFiservDashboard();
             } else if (selectedCompany !== 'Robinhood' && selectedCompany !== 'Meta') {
@@ -1665,6 +1683,20 @@ function setupCompanyTabs() {
             }
         });
     });
+}
+
+function setupSafeBulkersTabs() {
+    const page = document.querySelector('[data-app-view="safe-bulkers"]');
+    page.querySelectorAll('[data-sb-tab]').forEach(button => button.addEventListener('click', () => {
+        page.querySelectorAll('[data-sb-tab]').forEach(tab => {
+            const active = tab === button;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', String(active));
+        });
+        page.querySelectorAll('[data-sb-panel]').forEach(panel => {
+            panel.classList.toggle('is-hidden', panel.dataset.sbPanel !== button.dataset.sbTab);
+        });
+    }));
 }
 
 document.querySelector('[data-other-company="CoreWeave"]').addEventListener('toggle', event => {
@@ -3545,9 +3577,11 @@ setupChartContainers();
 setupRobinhoodSections();
 setupChartPeriodControls();
 setupCompanyTabs();
+setupSafeBulkersTabs();
 setupViewTabs();
 setupMetaTabs();
 loadHomeCompanyCards();
+loadSafeBulkersHomeCard();
 loadJson('./data/robinhood_metrics.json').then(loadTransactionVolumePreview).catch(showDashboardError);
 loadRotheraSnapshot().catch(showDashboardError);
 loadChainPreview();

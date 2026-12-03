@@ -111,7 +111,7 @@ body {
 
 .home-company-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1px;
     padding: 1px;
     background: #3A423A;
@@ -174,6 +174,19 @@ body {
     height: auto;
 }
 
+.home-company-card--safe-bulkers .home-company-card__mark {
+    width: 116px;
+    height: 52px;
+    border-radius: 3px;
+    background: #EDF4F8;
+}
+
+.home-company-card--safe-bulkers .home-company-card__mark img {
+    width: 112px;
+    height: auto;
+    filter: none;
+}
+
 .home-company-card__name {
     margin-bottom: 7px;
     font-family: "Iowan Old Style", "Baskerville", Georgia, serif;
@@ -234,6 +247,18 @@ body {
 .home-company-card--fiserv .home-company-card__sparkline polyline {
     stroke: #C8B29B;
 }
+
+.home-company-card--safe-bulkers .home-company-card__sparkline polyline {
+    stroke: #60A6D8;
+}
+
+.dashboard-controls__title img.sb-logo { width: 96px; height: auto; padding: 3px; background: #edf4f8; filter: none; }
+.sb-view { margin: 16px 0 70px; }
+.sb-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 26px; }
+.sb-tabs button { padding: 10px 15px; border: 1px solid #425162; border-radius: 7px; background: transparent; color: var(--text-main); cursor: pointer; font: inherit; }
+.sb-tabs button.is-active { background: #18364d; border-color: #6eb5e2; color: #c9eaff; }
+.sb-tabs button:hover { border-color: #89c5ec; }
+.sb-panel.is-hidden { display: none; }
 
 .fiserv-view {
     margin-top: 28px;
