@@ -1022,13 +1022,53 @@ function metaChartOptions(scales) {
     });
 }
 
+function renderMetaRevenueStack(id, rows, categories, percentage) {
+    renderMetaChart(id, {
+        type: 'bar',
+        data: {
+            labels: rows.map(row => row.Quarter),
+            datasets: categories.map(({ field, label, color }) => ({
+                label,
+                data: rows.map(row => percentage ? row[field] / row.Revenue * 100 : row[field]),
+                backgroundColor: color,
+                maxBarThickness: 24
+            }))
+        },
+        options: withDarkChartDefaults({
+            plugins: {
+                legend: { display: true },
+                tooltip: { callbacks: { label: context => `${context.dataset.label}: ${percentage ? `${context.parsed.y.toFixed(1)}%` : `$${context.parsed.y.toLocaleString('en-US')}M`}` } }
+            },
+            scales: {
+                x: { stacked: true, ticks: { maxTicksLimit: 9, maxRotation: 0 } },
+                y: { stacked: true, min: 0, max: percentage ? 100 : undefined, title: { display: true, text: percentage ? 'Revenue mix (%)' : 'USD millions' }, ticks: percentage ? { callback: value => `${value}%` } : {} }
+            }
+        })
+    });
+}
+
 function renderMetaFinancials(rows) {
     const labels = rows.map(row => row.Quarter);
+    const revenueCategories = [
+        { field: 'AdvertisingRevenue', label: 'Advertising', color: chartColors[1] },
+        { field: 'OtherRevenue', label: 'Other Family of Apps', color: chartColors[0] },
+        { field: 'RealityLabsRevenue', label: 'Reality Labs', color: chartColors[2] }
+    ];
+    const geographyCategories = [
+        { field: 'USCanadaRevenue', label: 'US & Canada', color: chartColors[1] },
+        { field: 'EuropeRevenue', label: 'Europe', color: chartColors[0] },
+        { field: 'AsiaPacificRevenue', label: 'Asia-Pacific', color: chartColors[2] },
+        { field: 'RestOfWorldRevenue', label: 'Rest of world', color: chartColors[4] }
+    ];
+    renderMetaRevenueStack('metaRevenueBreakdown', rows, revenueCategories, false);
+    renderMetaRevenueStack('metaRevenueMix', rows, revenueCategories, true);
+    renderMetaRevenueStack('metaGeographyBreakdown', rows, geographyCategories, false);
+    renderMetaRevenueStack('metaGeographyMix', rows, geographyCategories, true);
     renderMetaChart('metaRevenueIncome', {
         type: 'bar',
         data: { labels, datasets: [
-            { label: 'Revenue ($M)', data: rows.map(row => row.Revenue), backgroundColor: '#92A8BF' },
-            { label: 'Net income ($M)', data: rows.map(row => row.NetIncome), backgroundColor: '#A7C9A4' }
+            { label: 'Revenue ($M)', data: rows.map(row => row.Revenue), backgroundColor: chartColors[1] },
+            { label: 'Net income ($M)', data: rows.map(row => row.NetIncome), backgroundColor: chartColors[0] }
         ] },
         options: metaChartOptions({ y: { title: { display: true, text: 'USD millions' } } })
     });
@@ -1036,9 +1076,9 @@ function renderMetaFinancials(rows) {
     renderMetaChart('metaRevenueSharesEps', {
         type: 'bar',
         data: { labels, datasets: [
-            { label: 'Shares (M)', data: rows.map(row => row.Shares), backgroundColor: '#92A8BF', yAxisID: 'yShares', order: 2 },
-            { label: 'Revenue per share ($)', type: 'line', data: rows.map(row => Number((row.Revenue / row.Shares).toFixed(2))), borderColor: '#A7C9A4', backgroundColor: '#A7C9A4', borderWidth: 3, pointRadius: 3, tension: 0.2, yAxisID: 'yPerShare', order: 1 },
-            { label: 'EPS ($)', type: 'line', data: rows.map(row => Number(row.EPS.toFixed(2))), borderColor: '#C8B29B', backgroundColor: '#C8B29B', borderWidth: 3, pointRadius: 3, tension: 0.2, yAxisID: 'yPerShare', order: 1 }
+            { label: 'Shares (M)', data: rows.map(row => row.Shares), backgroundColor: chartColors[1], yAxisID: 'yShares', order: 2 },
+            { label: 'Revenue per share ($)', type: 'line', data: rows.map(row => Number((row.Revenue / row.Shares).toFixed(2))), borderColor: chartColors[0], backgroundColor: chartColors[0], borderWidth: 3, pointRadius: 3, tension: 0.2, yAxisID: 'yPerShare', order: 1 },
+            { label: 'EPS ($)', type: 'line', data: rows.map(row => Number(row.EPS.toFixed(2))), borderColor: chartColors[2], backgroundColor: chartColors[2], borderWidth: 3, pointRadius: 3, tension: 0.2, yAxisID: 'yPerShare', order: 1 }
         ] },
         options: metaChartOptions({
             y: { display: false },
@@ -1050,7 +1090,7 @@ function renderMetaFinancials(rows) {
     renderMetaChart('metaResearchAmount', {
         type: 'bar',
         data: { labels, datasets: [
-            { label: 'R&D expense ($M)', data: rows.map(row => row.ResearchAndDevelopment), backgroundColor: '#92A8BF', maxBarThickness: 22 }
+            { label: 'R&D expense ($M)', data: rows.map(row => row.ResearchAndDevelopment), backgroundColor: chartColors[1], maxBarThickness: 22 }
         ] },
         options: metaChartOptions({ y: { title: { display: true, text: 'USD millions' } } })
     });
@@ -1061,7 +1101,7 @@ function renderMetaFinancials(rows) {
             {
                 label: 'Quarter over quarter R&D change (%)',
                 data: rows.map((_, index) => metaPercentageChange(rows, 'ResearchAndDevelopment', index, 1)),
-                backgroundColor: rows.map((row, index) => index > 0 && row.ResearchAndDevelopment < rows[index - 1].ResearchAndDevelopment ? '#E45756' : '#C8B29B'),
+                backgroundColor: rows.map((row, index) => index > 0 && row.ResearchAndDevelopment < rows[index - 1].ResearchAndDevelopment ? chartColors[3] : chartColors[2]),
                 maxBarThickness: 22
             }
         ] },
@@ -1080,7 +1120,7 @@ function renderMetaFinancials(rows) {
             {
                 label: 'Quarter over quarter R&D change ($M)',
                 data: rows.map((row, index) => index === 0 ? null : row.ResearchAndDevelopment - rows[index - 1].ResearchAndDevelopment),
-                backgroundColor: rows.map((row, index) => index > 0 && row.ResearchAndDevelopment < rows[index - 1].ResearchAndDevelopment ? '#E45756' : '#C8B29B'),
+                backgroundColor: rows.map((row, index) => index > 0 && row.ResearchAndDevelopment < rows[index - 1].ResearchAndDevelopment ? chartColors[3] : chartColors[2]),
                 maxBarThickness: 22
             }
         ] },
@@ -1104,13 +1144,13 @@ function renderMetaGrowthChart(id, rows, field) {
                 {
                     label: 'Quarter over quarter',
                     data: rows.map((_, index) => metaPercentageChange(rows, field, index, 1)),
-                    backgroundColor: '#92A8BF',
+                    backgroundColor: chartColors[1],
                     maxBarThickness: 18
                 },
                 {
                     label: 'Year over year',
                     data: rows.map((_, index) => metaPercentageChange(rows, field, index, 4)),
-                    backgroundColor: '#A7C9A4',
+                    backgroundColor: chartColors[0],
                     maxBarThickness: 18
                 }
             ]
@@ -1133,8 +1173,8 @@ function renderMetaCash(rows) {
     renderMetaChart('metaCashHoldings', {
         type: 'bar',
         data: { labels, datasets: [
-            { label: 'Cash and equivalents', data: rows.map(row => row.CashAndEquivalents), backgroundColor: '#92A8BF', stack: 'cash' },
-            { label: 'Marketable securities', data: rows.map(row => row.MarketableSecurities), backgroundColor: '#A7C9A4', stack: 'cash' }
+            { label: 'Cash and equivalents', data: rows.map(row => row.CashAndEquivalents), backgroundColor: chartColors[1], stack: 'cash' },
+            { label: 'Marketable securities', data: rows.map(row => row.MarketableSecurities), backgroundColor: chartColors[0], stack: 'cash' }
         ] },
         options: metaChartOptions({ x: { stacked: true, ticks: { maxTicksLimit: 9, maxRotation: 0 } }, y: { stacked: true, title: { display: true, text: 'USD millions' } } })
     });
@@ -1142,9 +1182,9 @@ function renderMetaCash(rows) {
     renderMetaChart('metaCashFlow', {
         type: 'line',
         data: { labels, datasets: [
-            { label: 'Operating cash flow', data: rows.map(row => row.OperatingCashFlow), borderColor: '#92A8BF', backgroundColor: '#92A8BF', pointRadius: 2, tension: 0.2 },
-            { label: 'Capital expenditure (PPE + finance leases)', data: rows.map(row => row.CapEx), borderColor: '#C8B29B', backgroundColor: '#C8B29B', pointRadius: 2, tension: 0.2 },
-            { label: 'Free cash flow', data: rows.map(row => row.FreeCashFlow), borderColor: '#A7C9A4', backgroundColor: '#A7C9A4', pointRadius: 2, tension: 0.2 }
+            { label: 'Operating cash flow', data: rows.map(row => row.OperatingCashFlow), borderColor: chartColors[1], backgroundColor: chartColors[1], pointRadius: 2, tension: 0.2 },
+            { label: 'Capital expenditure (PPE + finance leases)', data: rows.map(row => row.CapEx), borderColor: chartColors[2], backgroundColor: chartColors[2], pointRadius: 2, tension: 0.2 },
+            { label: 'Free cash flow', data: rows.map(row => row.FreeCashFlow), borderColor: chartColors[0], backgroundColor: chartColors[0], pointRadius: 2, tension: 0.2 }
         ] },
         options: metaChartOptions({ y: { title: { display: true, text: 'USD millions' }, beginAtZero: false } })
     });
@@ -1152,8 +1192,8 @@ function renderMetaCash(rows) {
     renderMetaChart('metaConstruction', {
         type: 'line',
         data: { labels, datasets: [
-            { label: 'Construction in progress', data: rows.map(row => row.ConstructionInProgress), borderColor: '#C8B29B', backgroundColor: '#C8B29B', pointRadius: 3, tension: 0.2, yAxisID: 'yConstruction' },
-            { label: 'Depreciation and amortization', data: rows.map(row => row.DepreciationAndAmortization), borderColor: '#A7C9A4', backgroundColor: '#A7C9A4', pointRadius: 3, tension: 0.2, yAxisID: 'yDepreciation' }
+            { label: 'Construction in progress', data: rows.map(row => row.ConstructionInProgress), borderColor: chartColors[2], backgroundColor: chartColors[2], pointRadius: 3, tension: 0.2, yAxisID: 'yConstruction' },
+            { label: 'Depreciation and amortization', data: rows.map(row => row.DepreciationAndAmortization), borderColor: chartColors[0], backgroundColor: chartColors[0], pointRadius: 3, tension: 0.2, yAxisID: 'yDepreciation' }
         ] },
         options: metaChartOptions({
             y: { display: false },
@@ -1168,7 +1208,7 @@ function renderMetaCash(rows) {
             {
                 label: 'Net change in construction in progress ($M)',
                 data: rows.map((row, index) => index === 0 ? null : row.ConstructionInProgress - rows[index - 1].ConstructionInProgress),
-                backgroundColor: rows.map((row, index) => index > 0 && row.ConstructionInProgress < rows[index - 1].ConstructionInProgress ? '#E45756' : '#C8B29B'),
+                backgroundColor: rows.map((row, index) => index > 0 && row.ConstructionInProgress < rows[index - 1].ConstructionInProgress ? chartColors[3] : chartColors[2]),
                 maxBarThickness: 22
             }
         ] },
@@ -1181,7 +1221,7 @@ function renderMetaCash(rows) {
             {
                 label: 'Construction in progress balance ($M)',
                 data: rows.map(row => row.ConstructionInProgress),
-                backgroundColor: '#92A8BF',
+                backgroundColor: chartColors[1],
                 maxBarThickness: 22
             }
         ] },
@@ -1196,7 +1236,7 @@ function renderMetaCash(rows) {
             {
                 label: 'Change in quarterly D&A ($M)',
                 data: rows.map((row, index) => index === 0 ? null : row.DepreciationAndAmortization - rows[index - 1].DepreciationAndAmortization),
-                backgroundColor: rows.map((row, index) => index > 0 && row.DepreciationAndAmortization < rows[index - 1].DepreciationAndAmortization ? '#E45756' : '#C8B29B'),
+                backgroundColor: rows.map((row, index) => index > 0 && row.DepreciationAndAmortization < rows[index - 1].DepreciationAndAmortization ? chartColors[3] : chartColors[2]),
                 maxBarThickness: 22
             }
         ] },
@@ -1209,7 +1249,7 @@ function renderMetaCash(rows) {
             {
                 label: 'Quarterly D&A ($M)',
                 data: rows.map(row => row.DepreciationAndAmortization),
-                backgroundColor: '#92A8BF',
+                backgroundColor: chartColors[1],
                 maxBarThickness: 22
             }
         ] },

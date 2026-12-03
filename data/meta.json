@@ -1,5 +1,5 @@
 {
-  "source": "Meta Investor Relations earnings releases (2021–2024 revenue, net income, shares, EPS); META.ods Financials sheet (R&D, 2025–2026 financials) and Cash sheet (2020–2026 cash). Q4 2021–2024 R&D equals full-year R&D less Q1–Q3.",
+  "source": "Meta Investor Relations earnings releases (2021–2024 revenue, net income, shares, EPS); META.ods Financials sheet (R&D, 2025–2026 financials) and Cash sheet (2020–2026 cash). Q4 2021–2024 R&D equals full-year R&D less Q1–Q3. Revenue source and customer-address geography rows: META.ods Financials; Q4 2021–2024 derived from full year less Q1–Q3, except Q4 2023–2024 source splits taken directly from Meta Q4 2024 results. Q1–Q2 2026 geography from Meta SEC 10-Qs. Q4 2023–2024 geography derived from full-year revenue less the nine-month figures in Meta SEC filings; this resolves $1 million differences in the workbook quarter sums.",
   "units": "USD millions except EPS in USD and shares in millions",
   "financials": [
     {
@@ -8,7 +8,14 @@
       "NetIncome": 9497,
       "Shares": 2882,
       "EPS": 3.3,
-      "ResearchAndDevelopment": 5197
+      "ResearchAndDevelopment": 5197,
+      "AdvertisingRevenue": 25439,
+      "OtherRevenue": 198,
+      "RealityLabsRevenue": 534,
+      "USCanadaRevenue": 11436,
+      "EuropeRevenue": 6384,
+      "AsiaPacificRevenue": 6101,
+      "RestOfWorldRevenue": 2250
     },
     {
       "Quarter": "Q2 2021",
@@ -16,7 +23,14 @@
       "NetIncome": 10394,
       "Shares": 2877,
       "EPS": 3.61,
-      "ResearchAndDevelopment": 6096
+      "ResearchAndDevelopment": 6096,
+      "AdvertisingRevenue": 28580,
+      "OtherRevenue": 192,
+      "RealityLabsRevenue": 305,
+      "USCanadaRevenue": 12612,
+      "EuropeRevenue": 7220,
+      "AsiaPacificRevenue": 6677,
+      "RestOfWorldRevenue": 2568
     },
     {
       "Quarter": "Q3 2021",
@@ -24,7 +38,14 @@
       "NetIncome": 9194,
       "Shares": 2859,
       "EPS": 3.22,
-      "ResearchAndDevelopment": 6316
+      "ResearchAndDevelopment": 6316,
+      "AdvertisingRevenue": 28276,
+      "OtherRevenue": 176,
+      "RealityLabsRevenue": 558,
+      "USCanadaRevenue": 12668,
+      "EuropeRevenue": 7018,
+      "AsiaPacificRevenue": 6592,
+      "RestOfWorldRevenue": 2732
     },
     {
       "Quarter": "Q4 2021",
@@ -32,7 +53,14 @@
       "NetIncome": 10285,
       "Shares": 2799,
       "EPS": 3.67,
-      "ResearchAndDevelopment": 7046
+      "ResearchAndDevelopment": 7046,
+      "AdvertisingRevenue": 32639,
+      "OtherRevenue": 155,
+      "RealityLabsRevenue": 877,
+      "USCanadaRevenue": 14825,
+      "EuropeRevenue": 8435,
+      "AsiaPacificRevenue": 7369,
+      "RestOfWorldRevenue": 3042
     },
     {
       "Quarter": "Q1 2022",
@@ -40,7 +68,14 @@
       "NetIncome": 7465,
       "Shares": 2742,
       "EPS": 2.72,
-      "ResearchAndDevelopment": 7707
+      "ResearchAndDevelopment": 7707,
+      "AdvertisingRevenue": 26998,
+      "OtherRevenue": 215,
+      "RealityLabsRevenue": 695,
+      "USCanadaRevenue": 11780,
+      "EuropeRevenue": 6638,
+      "AsiaPacificRevenue": 6722,
+      "RestOfWorldRevenue": 2768
     },
     {
       "Quarter": "Q2 2022",
@@ -48,7 +83,14 @@
       "NetIncome": 6687,
       "Shares": 2713,
       "EPS": 2.46,
-      "ResearchAndDevelopment": 8690
+      "ResearchAndDevelopment": 8690,
+      "AdvertisingRevenue": 28152,
+      "OtherRevenue": 218,
+      "RealityLabsRevenue": 452,
+      "USCanadaRevenue": 12186,
+      "EuropeRevenue": 6650,
+      "AsiaPacificRevenue": 6960,
+      "RestOfWorldRevenue": 3026
     },
     {
       "Quarter": "Q3 2022",
@@ -56,7 +98,14 @@
       "NetIncome": 4395,
       "Shares": 2687,
       "EPS": 1.64,
-      "ResearchAndDevelopment": 9170
+      "ResearchAndDevelopment": 9170,
+      "AdvertisingRevenue": 27237,
+      "OtherRevenue": 192,
+      "RealityLabsRevenue": 285,
+      "USCanadaRevenue": 11966,
+      "EuropeRevenue": 5996,
+      "AsiaPacificRevenue": 6797,
+      "RestOfWorldRevenue": 2955
     },
     {
       "Quarter": "Q4 2022",
@@ -64,7 +113,14 @@
       "NetIncome": 4652,
       "Shares": 2640,
       "EPS": 1.76,
-      "ResearchAndDevelopment": 9771
+      "ResearchAndDevelopment": 9771,
+      "AdvertisingRevenue": 31255,
+      "OtherRevenue": 183,
+      "RealityLabsRevenue": 727,
+      "USCanadaRevenue": 14218,
+      "EuropeRevenue": 7397,
+      "AsiaPacificRevenue": 7281,
+      "RestOfWorldRevenue": 3269
     },
     {
       "Quarter": "Q1 2023",
@@ -72,7 +128,14 @@
       "NetIncome": 5709,
       "Shares": 2596,
       "EPS": 2.2,
-      "ResearchAndDevelopment": 9381
+      "ResearchAndDevelopment": 9381,
+      "AdvertisingRevenue": 28101,
+      "OtherRevenue": 205,
+      "RealityLabsRevenue": 339,
+      "USCanadaRevenue": 11449,
+      "EuropeRevenue": 6759,
+      "AsiaPacificRevenue": 7292,
+      "RestOfWorldRevenue": 3145
     },
     {
       "Quarter": "Q2 2023",
@@ -80,7 +143,14 @@
       "NetIncome": 7788,
       "Shares": 2612,
       "EPS": 2.98,
-      "ResearchAndDevelopment": 9344
+      "ResearchAndDevelopment": 9344,
+      "AdvertisingRevenue": 31498,
+      "OtherRevenue": 225,
+      "RealityLabsRevenue": 276,
+      "USCanadaRevenue": 12404,
+      "EuropeRevenue": 7515,
+      "AsiaPacificRevenue": 8551,
+      "RestOfWorldRevenue": 3529
     },
     {
       "Quarter": "Q3 2023",
@@ -88,7 +158,14 @@
       "NetIncome": 11583,
       "Shares": 2641,
       "EPS": 4.39,
-      "ResearchAndDevelopment": 9241
+      "ResearchAndDevelopment": 9241,
+      "AdvertisingRevenue": 33643,
+      "OtherRevenue": 293,
+      "RealityLabsRevenue": 210,
+      "USCanadaRevenue": 12908,
+      "EuropeRevenue": 7578,
+      "AsiaPacificRevenue": 9790,
+      "RestOfWorldRevenue": 3870
     },
     {
       "Quarter": "Q4 2023",
@@ -96,7 +173,14 @@
       "NetIncome": 14017,
       "Shares": 2630,
       "EPS": 5.33,
-      "ResearchAndDevelopment": 10517
+      "ResearchAndDevelopment": 10517,
+      "AdvertisingRevenue": 38706,
+      "OtherRevenue": 334,
+      "RealityLabsRevenue": 1071,
+      "USCanadaRevenue": 16127,
+      "EuropeRevenue": 9358,
+      "AsiaPacificRevenue": 10520,
+      "RestOfWorldRevenue": 4106
     },
     {
       "Quarter": "Q1 2024",
@@ -104,7 +188,14 @@
       "NetIncome": 12369,
       "Shares": 2625,
       "EPS": 4.71,
-      "ResearchAndDevelopment": 9978
+      "ResearchAndDevelopment": 9978,
+      "AdvertisingRevenue": 35635,
+      "OtherRevenue": 380,
+      "RealityLabsRevenue": 440,
+      "USCanadaRevenue": 13646,
+      "EuropeRevenue": 8404,
+      "AsiaPacificRevenue": 10312,
+      "RestOfWorldRevenue": 4093
     },
     {
       "Quarter": "Q2 2024",
@@ -112,7 +203,14 @@
       "NetIncome": 13465,
       "Shares": 2610,
       "EPS": 5.16,
-      "ResearchAndDevelopment": 10537
+      "ResearchAndDevelopment": 10537,
+      "AdvertisingRevenue": 38329,
+      "OtherRevenue": 389,
+      "RealityLabsRevenue": 353,
+      "USCanadaRevenue": 14640,
+      "EuropeRevenue": 9153,
+      "AsiaPacificRevenue": 10967,
+      "RestOfWorldRevenue": 4311
     },
     {
       "Quarter": "Q3 2024",
@@ -120,7 +218,14 @@
       "NetIncome": 15688,
       "Shares": 2600,
       "EPS": 6.03,
-      "ResearchAndDevelopment": 11177
+      "ResearchAndDevelopment": 11177,
+      "AdvertisingRevenue": 39885,
+      "OtherRevenue": 434,
+      "RealityLabsRevenue": 270,
+      "USCanadaRevenue": 15619,
+      "EuropeRevenue": 9205,
+      "AsiaPacificRevenue": 11243,
+      "RestOfWorldRevenue": 4522
     },
     {
       "Quarter": "Q4 2024",
@@ -128,7 +233,14 @@
       "NetIncome": 20838,
       "Shares": 2599,
       "EPS": 8.02,
-      "ResearchAndDevelopment": 12181
+      "ResearchAndDevelopment": 12181,
+      "AdvertisingRevenue": 46783,
+      "OtherRevenue": 519,
+      "RealityLabsRevenue": 1083,
+      "USCanadaRevenue": 19301,
+      "EuropeRevenue": 11599,
+      "AsiaPacificRevenue": 12487,
+      "RestOfWorldRevenue": 4998
     },
     {
       "Quarter": "Q1 2025",
@@ -136,7 +248,14 @@
       "NetIncome": 16644,
       "Shares": 2590,
       "EPS": 6.42625482625483,
-      "ResearchAndDevelopment": 12150
+      "ResearchAndDevelopment": 12150,
+      "AdvertisingRevenue": 41392,
+      "OtherRevenue": 510,
+      "RealityLabsRevenue": 412,
+      "USCanadaRevenue": 16869,
+      "EuropeRevenue": 9621,
+      "AsiaPacificRevenue": 11239,
+      "RestOfWorldRevenue": 4585
     },
     {
       "Quarter": "Q2 2025",
@@ -144,7 +263,14 @@
       "NetIncome": 18337,
       "Shares": 2570,
       "EPS": 7.13501945525292,
-      "ResearchAndDevelopment": 12942
+      "ResearchAndDevelopment": 12942,
+      "AdvertisingRevenue": 46563,
+      "OtherRevenue": 583,
+      "RealityLabsRevenue": 370,
+      "USCanadaRevenue": 18454,
+      "EuropeRevenue": 11128,
+      "AsiaPacificRevenue": 12858,
+      "RestOfWorldRevenue": 5076
     },
     {
       "Quarter": "Q3 2025",
@@ -152,7 +278,14 @@
       "NetIncome": 2709,
       "Shares": 2572,
       "EPS": 1.05326594090202,
-      "ResearchAndDevelopment": 15144
+      "ResearchAndDevelopment": 15144,
+      "AdvertisingRevenue": 50082,
+      "OtherRevenue": 690,
+      "RealityLabsRevenue": 470,
+      "USCanadaRevenue": 19708,
+      "EuropeRevenue": 11566,
+      "AsiaPacificRevenue": 14304,
+      "RestOfWorldRevenue": 5664
     },
     {
       "Quarter": "Q4 2025",
@@ -160,7 +293,14 @@
       "NetIncome": 22768,
       "Shares": 2574,
       "EPS": 8.84537684537685,
-      "ResearchAndDevelopment": 17136
+      "ResearchAndDevelopment": 17136,
+      "AdvertisingRevenue": 58138,
+      "OtherRevenue": 801,
+      "RealityLabsRevenue": 955,
+      "USCanadaRevenue": 23835,
+      "EuropeRevenue": 14254,
+      "AsiaPacificRevenue": 15416,
+      "RestOfWorldRevenue": 6389
     },
     {
       "Quarter": "Q1 2026",
@@ -168,7 +308,14 @@
       "NetIncome": 26773,
       "Shares": 2564,
       "EPS": 10.441887675507,
-      "ResearchAndDevelopment": 17699
+      "ResearchAndDevelopment": 17699,
+      "AdvertisingRevenue": 55024,
+      "OtherRevenue": 885,
+      "RealityLabsRevenue": 402,
+      "USCanadaRevenue": 21267,
+      "EuropeRevenue": 13240,
+      "AsiaPacificRevenue": 15445,
+      "RestOfWorldRevenue": 6359
     },
     {
       "Quarter": "Q2 2026",
@@ -176,7 +323,14 @@
       "NetIncome": 15848,
       "Shares": 2566,
       "EPS": 6.17614964925955,
-      "ResearchAndDevelopment": 21656
+      "ResearchAndDevelopment": 21656,
+      "AdvertisingRevenue": 59363,
+      "OtherRevenue": 1007,
+      "RealityLabsRevenue": 431,
+      "USCanadaRevenue": 23863,
+      "EuropeRevenue": 14009,
+      "AsiaPacificRevenue": 16073,
+      "RestOfWorldRevenue": 6856
     },
     {
       "Quarter": "Q3 2026",
@@ -184,7 +338,14 @@
       "NetIncome": 9860,
       "Shares": 2573,
       "EPS": 3.83210260396424,
-      "ResearchAndDevelopment": 20054
+      "ResearchAndDevelopment": 20054,
+      "AdvertisingRevenue": 63061,
+      "OtherRevenue": 1097,
+      "RealityLabsRevenue": 443,
+      "USCanadaRevenue": 26217,
+      "EuropeRevenue": 14023,
+      "AsiaPacificRevenue": 16993,
+      "RestOfWorldRevenue": 7368
     }
   ],
   "cash": [
@@ -503,5 +664,12 @@
     "Q2 2024": "https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Second-Quarter-2024-Results/default.aspx",
     "Q3 2024": "https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Third-Quarter-2024-Results/default.aspx",
     "Q4 2024": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results/"
+  },
+  "revenueMixSources": {
+    "Q4 2023–Q4 2024 source split": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000014/meta-12312024xexhibit991.htm",
+    "Q1 2026 geography": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026028526/meta-20260331.htm",
+    "Q2 2026 geography": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm",
+    "Q4 2023–Q4 2024 geography, nine-month figures": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000081/meta-20240930.htm",
+    "Q4 2023–Q4 2024 geography, full-year figures": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm"
   }
 }
