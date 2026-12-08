@@ -1,448 +1,443 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "source": "Rothera clearing/outbound/mkt_eod",
-  "totalVolume": 86635334,
+  "totalVolume": 103520017,
   "categories": [
     {
       "name": "Sports",
-      "volume": 28774804
+      "volume": 65610155
     },
     {
       "name": "Politics",
-      "volume": 41413
+      "volume": 83451
     },
     {
       "name": "Economy & finance",
-      "volume": 443065
+      "volume": 352832
     },
     {
       "name": "Crypto",
-      "volume": 13425064
+      "volume": 10405469
     },
     {
       "name": "Other",
-      "volume": 43950988
+      "volume": 27068110
     }
   ],
   "products": [
     {
+      "code": "NFLGAME",
+      "category": "Sports",
+      "volume": 25224703
+    },
+    {
       "code": "CFBGAME",
       "category": "Other",
-      "volume": 29579700
-    },
-    {
-      "code": "BTC",
-      "category": "Crypto",
-      "volume": 13036884
-    },
-    {
-      "code": "NBAGAME",
-      "category": "Sports",
-      "volume": 10409134
-    },
-    {
-      "code": "CFBSPD",
-      "category": "Other",
-      "volume": 9542851
+      "volume": 17551314
     },
     {
       "code": "NCAAMBGAME",
       "category": "Sports",
-      "volume": 8930031
+      "volume": 11464535
     },
     {
-      "code": "CFBTOT",
-      "category": "Other",
-      "volume": 4825636
-    },
-    {
-      "code": "NCAAMBSPD",
-      "category": "Sports",
-      "volume": 1831503
-    },
-    {
-      "code": "NBASPREAD",
-      "category": "Sports",
-      "volume": 1368191
-    },
-    {
-      "code": "NBATOTAL",
-      "category": "Sports",
-      "volume": 1366107
-    },
-    {
-      "code": "NHLGAME",
-      "category": "Sports",
-      "volume": 1353731
-    },
-    {
-      "code": "NCAAMBTOT",
-      "category": "Sports",
-      "volume": 1020679
+      "code": "BTC",
+      "category": "Crypto",
+      "volume": 10212406
     },
     {
       "code": "NFLSPREAD",
       "category": "Sports",
-      "volume": 522385
+      "volume": 8786535
     },
     {
-      "code": "ECUSFED",
-      "category": "Economy & finance",
-      "volume": 439965
-    },
-    {
-      "code": "NHLTOTAL",
+      "code": "NBAGAME",
       "category": "Sports",
-      "volume": 404164
+      "volume": 8002631
     },
     {
-      "code": "ETH",
-      "category": "Crypto",
-      "volume": 388180
-    },
-    {
-      "code": "NFLGAME",
-      "category": "Sports",
-      "volume": 372122
-    },
-    {
-      "code": "NCAAF",
-      "category": "Sports",
-      "volume": 305282
-    },
-    {
-      "code": "NFL",
-      "category": "Sports",
-      "volume": 140967
-    },
-    {
-      "code": "NCAAFQUAL",
-      "category": "Sports",
-      "volume": 108627
-    },
-    {
-      "code": "NBA",
-      "category": "Sports",
-      "volume": 95829
-    },
-    {
-      "code": "NHLSPREAD",
-      "category": "Sports",
-      "volume": 91850
-    },
-    {
-      "code": "NCAAFHEISMAN",
-      "category": "Sports",
-      "volume": 50454
-    },
-    {
-      "code": "MARMAD",
-      "category": "Sports",
-      "volume": 47745
+      "code": "CFBSPD",
+      "category": "Other",
+      "volume": 6529837
     },
     {
       "code": "NFLTOTAL",
       "category": "Sports",
-      "volume": 45717
+      "volume": 3497525
     },
     {
-      "code": "NBACUP",
-      "category": "Sports",
-      "volume": 44889
+      "code": "CFBTOT",
+      "category": "Other",
+      "volume": 2983858
     },
     {
-      "code": "NHL",
+      "code": "NBASPREAD",
       "category": "Sports",
-      "volume": 38181
+      "volume": 1769079
+    },
+    {
+      "code": "NCAAMBTOT",
+      "category": "Sports",
+      "volume": 1361745
+    },
+    {
+      "code": "NCAAMBSPD",
+      "category": "Sports",
+      "volume": 1323510
+    },
+    {
+      "code": "NBATOTAL",
+      "category": "Sports",
+      "volume": 1187151
+    },
+    {
+      "code": "NHLGAME",
+      "category": "Sports",
+      "volume": 1098767
+    },
+    {
+      "code": "NCAAF",
+      "category": "Sports",
+      "volume": 506983
+    },
+    {
+      "code": "ECUSFED",
+      "category": "Economy & finance",
+      "volume": 352364
+    },
+    {
+      "code": "NHLTOTAL",
+      "category": "Sports",
+      "volume": 345207
+    },
+    {
+      "code": "NFL",
+      "category": "Sports",
+      "volume": 272438
+    },
+    {
+      "code": "ETH",
+      "category": "Crypto",
+      "volume": 193063
+    },
+    {
+      "code": "NHLSPREAD",
+      "category": "Sports",
+      "volume": 135830
+    },
+    {
+      "code": "NCAAFQUAL",
+      "category": "Sports",
+      "volume": 68648
     },
     {
       "code": "NFLMVP",
       "category": "Sports",
-      "volume": 26604
+      "volume": 62355
     },
     {
-      "code": "EPL",
+      "code": "NCAAFHEISMAN",
       "category": "Sports",
-      "volume": 22360
+      "volume": 62134
     },
     {
-      "code": "USPRESNOM",
-      "category": "Politics",
-      "volume": 19948
-    },
-    {
-      "code": "NCAAFSEC",
+      "code": "NBACUP",
       "category": "Sports",
-      "volume": 18638
+      "volume": 61375
     },
     {
-      "code": "NCAAFB12",
+      "code": "NBA",
       "category": "Sports",
-      "volume": 17327
+      "volume": 58044
     },
     {
-      "code": "NCAAFMAC",
+      "code": "MARMAD",
       "category": "Sports",
-      "volume": 14460
-    },
-    {
-      "code": "NCAAFACC",
-      "category": "Sports",
-      "volume": 12420
-    },
-    {
-      "code": "NBACUPMVP",
-      "category": "Sports",
-      "volume": 12390
-    },
-    {
-      "code": "NFLQUAL",
-      "category": "Sports",
-      "volume": 11346
-    },
-    {
-      "code": "NCAAFMWC",
-      "category": "Sports",
-      "volume": 11162
-    },
-    {
-      "code": "USPRESIDENT",
-      "category": "Politics",
-      "volume": 11148
-    },
-    {
-      "code": "MARMADQUAL",
-      "category": "Sports",
-      "volume": 10474
-    },
-    {
-      "code": "NBAWEST",
-      "category": "Sports",
-      "volume": 7179
-    },
-    {
-      "code": "NFLNFC",
-      "category": "Sports",
-      "volume": 6977
-    },
-    {
-      "code": "CNTRLSEN",
-      "category": "Politics",
-      "volume": 6567
-    },
-    {
-      "code": "NBAEAST",
-      "category": "Sports",
-      "volume": 5516
-    },
-    {
-      "code": "NFLAFC",
-      "category": "Sports",
-      "volume": 5157
-    },
-    {
-      "code": "UCL",
-      "category": "Sports",
-      "volume": 3959
-    },
-    {
-      "code": "NCAAFB10",
-      "category": "Sports",
-      "volume": 3852
-    },
-    {
-      "code": "NFLNFCWEST",
-      "category": "Sports",
-      "volume": 3711
-    },
-    {
-      "code": "ECUNEMP",
-      "category": "Economy & finance",
-      "volume": 3100
-    },
-    {
-      "code": "NFLNFCEAST",
-      "category": "Sports",
-      "volume": 2830
-    },
-    {
-      "code": "NCAAFSBELT",
-      "category": "Sports",
-      "volume": 2807
-    },
-    {
-      "code": "COPLAT",
-      "category": "Other",
-      "volume": 2662
-    },
-    {
-      "code": "NHLWEST",
-      "category": "Sports",
-      "volume": 2600
-    },
-    {
-      "code": "NFLAFCEAST",
-      "category": "Sports",
-      "volume": 2222
-    },
-    {
-      "code": "NFLNFCNORTH",
-      "category": "Sports",
-      "volume": 2211
-    },
-    {
-      "code": "NFLNFCSOUTH",
-      "category": "Sports",
-      "volume": 1960
+      "volume": 56090
     },
     {
       "code": "CNTRLHOU",
       "category": "Politics",
-      "volume": 1841
+      "volume": 38698
     },
     {
-      "code": "NBAMVP",
-      "category": "Sports",
-      "volume": 1742
-    },
-    {
-      "code": "CNTRLCONG",
+      "code": "USPRESNOM",
       "category": "Politics",
-      "volume": 1731
+      "volume": 28055
     },
     {
-      "code": "NCAAFUSA",
+      "code": "NFLNFC",
       "category": "Sports",
-      "volume": 1709
+      "volume": 27452
     },
     {
-      "code": "NHLQUAL",
+      "code": "NFLAFC",
       "category": "Sports",
-      "volume": 1500
+      "volume": 25072
+    },
+    {
+      "code": "NFLNFCEAST",
+      "category": "Sports",
+      "volume": 23223
+    },
+    {
+      "code": "NFLNFCNORTH",
+      "category": "Sports",
+      "volume": 20567
+    },
+    {
+      "code": "MARMADQUAL",
+      "category": "Sports",
+      "volume": 19835
+    },
+    {
+      "code": "NFLQUAL",
+      "category": "Sports",
+      "volume": 17862
+    },
+    {
+      "code": "NHL",
+      "category": "Sports",
+      "volume": 17682
     },
     {
       "code": "NFLAFCNORTH",
       "category": "Sports",
-      "volume": 1449
+      "volume": 13421
     },
     {
-      "code": "NBAQUAL",
+      "code": "NCAAFSEC",
       "category": "Sports",
-      "volume": 1392
+      "volume": 12862
     },
     {
-      "code": "NHLEAST",
+      "code": "NCAAFB10",
       "category": "Sports",
-      "volume": 1311
+      "volume": 12686
     },
     {
-      "code": "WMARMAD",
+      "code": "NBAWEST",
       "category": "Sports",
-      "volume": 1171
+      "volume": 11588
     },
     {
-      "code": "NHLMVP",
-      "category": "Sports",
-      "volume": 1141
+      "code": "USPRESIDENT",
+      "category": "Politics",
+      "volume": 10181
     },
     {
-      "code": "NBAATLANTIC",
+      "code": "NBAEAST",
       "category": "Sports",
-      "volume": 949
-    },
-    {
-      "code": "NBANORTHWEST",
-      "category": "Sports",
-      "volume": 831
-    },
-    {
-      "code": "NBAPACIFIC",
-      "category": "Sports",
-      "volume": 665
-    },
-    {
-      "code": "MLB",
-      "category": "Sports",
-      "volume": 645
+      "volume": 9808
     },
     {
       "code": "NFLAFCWEST",
       "category": "Sports",
-      "volume": 612
+      "volume": 9587
     },
     {
-      "code": "NBASOUTHWEST",
+      "code": "WMARMAD",
       "category": "Sports",
-      "volume": 587
+      "volume": 7873
+    },
+    {
+      "code": "NBACUPMVP",
+      "category": "Sports",
+      "volume": 5707
+    },
+    {
+      "code": "NBANORTHWEST",
+      "category": "Sports",
+      "volume": 5193
+    },
+    {
+      "code": "CNTRLSEN",
+      "category": "Politics",
+      "volume": 5131
+    },
+    {
+      "code": "EPL",
+      "category": "Sports",
+      "volume": 4969
+    },
+    {
+      "code": "COPLAT",
+      "category": "Other",
+      "volume": 2334
+    },
+    {
+      "code": "NFLNFCWEST",
+      "category": "Sports",
+      "volume": 2253
     },
     {
       "code": "NFLAFCSOUTH",
       "category": "Sports",
-      "volume": 581
+      "volume": 2157
     },
     {
-      "code": "NBACENTRAL",
+      "code": "NFLNFCSOUTH",
       "category": "Sports",
-      "volume": 512
+      "volume": 1823
     },
     {
-      "code": "NCAAFAAC",
+      "code": "NCAAFB12",
       "category": "Sports",
-      "volume": 483
-    },
-    {
-      "code": "NHLATLANTIC",
-      "category": "Sports",
-      "volume": 481
-    },
-    {
-      "code": "NCAAFPAC12",
-      "category": "Sports",
-      "volume": 379
-    },
-    {
-      "code": "NBASOUTHEAST",
-      "category": "Sports",
-      "volume": 328
-    },
-    {
-      "code": "MLBNL",
-      "category": "Sports",
-      "volume": 312
+      "volume": 1564
     },
     {
       "code": "NHLCENTRAL",
       "category": "Sports",
-      "volume": 230
+      "volume": 1504
     },
     {
-      "code": "VPPARTYNOM",
+      "code": "NFLAFCEAST",
+      "category": "Sports",
+      "volume": 1467
+    },
+    {
+      "code": "UCL",
+      "category": "Sports",
+      "volume": 1258
+    },
+    {
+      "code": "NHLATLANTIC",
+      "category": "Sports",
+      "volume": 1248
+    },
+    {
+      "code": "CNTRLCONG",
       "category": "Politics",
-      "volume": 157
+      "volume": 1214
+    },
+    {
+      "code": "NBACENTRAL",
+      "category": "Sports",
+      "volume": 1115
     },
     {
       "code": "COPRCT",
       "category": "Other",
-      "volume": 139
+      "volume": 767
+    },
+    {
+      "code": "MLBNL",
+      "category": "Sports",
+      "volume": 722
+    },
+    {
+      "code": "NHLMVP",
+      "category": "Sports",
+      "volume": 697
     },
     {
       "code": "NHLMETRO",
       "category": "Sports",
-      "volume": 24
+      "volume": 641
+    },
+    {
+      "code": "NBASOUTHWEST",
+      "category": "Sports",
+      "volume": 568
+    },
+    {
+      "code": "ECUNEMP",
+      "category": "Economy & finance",
+      "volume": 468
+    },
+    {
+      "code": "NBAQUAL",
+      "category": "Sports",
+      "volume": 366
+    },
+    {
+      "code": "NHLQUAL",
+      "category": "Sports",
+      "volume": 358
+    },
+    {
+      "code": "NBASOUTHEAST",
+      "category": "Sports",
+      "volume": 297
+    },
+    {
+      "code": "NHLWEST",
+      "category": "Sports",
+      "volume": 274
+    },
+    {
+      "code": "NBAATLANTIC",
+      "category": "Sports",
+      "volume": 265
+    },
+    {
+      "code": "MLB",
+      "category": "Sports",
+      "volume": 258
+    },
+    {
+      "code": "NHLEAST",
+      "category": "Sports",
+      "volume": 227
+    },
+    {
+      "code": "NCAAFAAC",
+      "category": "Sports",
+      "volume": 205
+    },
+    {
+      "code": "NBAMVP",
+      "category": "Sports",
+      "volume": 135
     },
     {
       "code": "USPRESPARTY",
       "category": "Politics",
-      "volume": 21
+      "volume": 90
+    },
+    {
+      "code": "VPPARTYNOM",
+      "category": "Politics",
+      "volume": 82
     },
     {
       "code": "MLBAL",
       "category": "Sports",
-      "volume": 20
+      "volume": 43
+    },
+    {
+      "code": "NBAPACIFIC",
+      "category": "Sports",
+      "volume": 32
+    },
+    {
+      "code": "NHLPACIFIC",
+      "category": "Sports",
+      "volume": 6
     },
     {
       "code": "ECPCE",
       "category": "Economy & finance",
+      "volume": 0
+    },
+    {
+      "code": "NCAAFACC",
+      "category": "Sports",
+      "volume": 0
+    },
+    {
+      "code": "NCAAFMAC",
+      "category": "Sports",
+      "volume": 0
+    },
+    {
+      "code": "NCAAFMWC",
+      "category": "Sports",
+      "volume": 0
+    },
+    {
+      "code": "NCAAFSBELT",
+      "category": "Sports",
       "volume": 0
     },
     {
@@ -472,11 +467,6 @@
     },
     {
       "code": "NCAAMBSECREG",
-      "category": "Sports",
-      "volume": 0
-    },
-    {
-      "code": "NHLPACIFIC",
       "category": "Sports",
       "volume": 0
     }
