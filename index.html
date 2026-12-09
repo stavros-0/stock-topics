@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stock Topics | Company Analytics</title>
-    <link rel="stylesheet" href="./src/styles.css?v=c3ai-12">
+    <link rel="stylesheet" href="./src/styles.css?v=c3ai-sb-1">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script type="module" src="./src/app.js?v=c3ai-10"></script>
+    <script type="module" src="./src/app.js?v=c3ai-sb-1"></script>
     <link rel="icon" type="image/png" href="./src/assets/stock_topics.png">
 </head>
 <body>
@@ -14,13 +14,15 @@
 <div class="container">
     <nav class="site-nav" aria-label="Main navigation">
         <span class="site-nav__brand"><img src="./src/assets/stock_topics_white.png" alt="" width="30" height="30">Stock Topics</span>
-        <div class="site-nav__links">
+        <button type="button" class="site-nav__toggle" aria-label="Open navigation menu" aria-controls="site-nav-links" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
+        <div class="site-nav__links" id="site-nav-links">
             <button type="button" data-home>Home</button>
             <button type="button" data-open-company="Robinhood">Robinhood</button>
             <button type="button" data-open-company="Starbucks">Starbucks</button>
             <button type="button" data-open-company="Nike">Nike</button>
             <button type="button" data-open-company="Meta">Meta</button>
             <button type="button" data-open-company="Fiserv">Fiserv</button>
+            <button type="button" data-open-company="Safe Bulkers">Shipping</button>
             <button type="button" data-open-company="Other">Earnings</button>
             <a href="./filings/">Filings</a>
         </div>
@@ -78,6 +80,13 @@
                     <svg class="home-company-card__sparkline" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true"><polyline data-home-sparkline="Fiserv" /></svg>
                     <span class="home-company-card__tag">Payments &amp; financial technology</span>
                 </button>
+                <button type="button" class="home-company-card home-company-card--safe-bulkers" data-open-company="Safe Bulkers">
+                    <span class="home-company-card__top"><span class="home-company-card__mark"><img src="./src/assets/safe-bulkers.png" alt="Safe Bulkers logo" width="112" height="35"></span></span>
+                    <span class="home-company-card__name">Safe Bulkers</span>
+                    <span class="home-company-card__metric"><span>Latest quarterly revenue</span><strong data-home-revenue="Safe Bulkers">—</strong><small data-home-quarter="Safe Bulkers"></small></span>
+                    <svg class="home-company-card__sparkline" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true"><polyline data-home-sparkline="Safe Bulkers" /></svg>
+                    <span class="home-company-card__tag">Dry bulk shipping</span>
+                </button>
             </div>
         </section>
         <section class="home-about" id="home-about" aria-labelledby="home-about-title">
@@ -87,6 +96,33 @@
             <p>More LibreOffice spreadsheets have yet to be translated into the site.</p>
             <p class="home-about__note">The charts are for research and exploration, not investment advice.</p>
         </section>
+    </main>
+
+    <main class="sb-view is-hidden" data-app-view="safe-bulkers">
+        <div class="sb-tabs" role="tablist" aria-label="Safe Bulkers valuation sections">
+            <button type="button" class="is-active" data-sb-tab="overview" role="tab" aria-selected="true">Overview</button>
+            <button type="button" data-sb-tab="nav" role="tab" aria-selected="false">Fleet NAV</button>
+            <button type="button" data-sb-tab="earnings" role="tab" aria-selected="false">Earnings power</button>
+            <button type="button" data-sb-tab="compare" role="tab" aria-selected="false">Compare &amp; sources</button>
+        </div>
+        <section class="sb-panel" data-sb-panel="overview">
+            <div class="card sb-fleet-card">
+                <h2>Fleet size, book value &amp; age</h2>
+                <p>Quarter-end vessels, net vessel carrying amount on the balance sheet, and average fleet age.</p>
+                <div class="sb-chart-scroll" tabindex="0" aria-label="Fleet history chart, scroll horizontally for all quarters"><div class="chart-container sb-fleet-chart"><canvas id="sbFleetChart" aria-label="Safe Bulkers quarter-end vessel count, net vessel carrying amount in USD millions, and average fleet age in years" role="img"></canvas></div></div>
+                <p class="chart-note">Vessels, net is the balance-sheet carrying amount, not an estimate of market value. <a data-sb-source href="https://www.sec.gov/Archives/edgar/data/1434754/000131786126000056/f111326sb6k.htm" target="_blank" rel="noopener noreferrer">Latest filing</a></p>
+                <p class="chart-note is-hidden" data-sb-error>Safe Bulkers charts could not be loaded.</p>
+            </div>
+            <div class="card sb-daily-card">
+                <h2>Daily TCE versus operating costs</h2>
+                <p>Each quarter compares TCE with vessel operating expense and G&amp;A beside it on the same scale.</p>
+                <div class="sb-chart-scroll" tabindex="0" aria-label="Daily TCE and cost chart, scroll horizontally for all quarters"><div class="chart-container sb-daily-chart"><canvas id="sbDailyResults" aria-label="Safe Bulkers quarterly TCE bars alongside stacked vessel operating expense and general and administrative expense bars, in US dollars per available day" role="img"></canvas></div></div>
+                <p class="chart-note">Expenses are recalculated per available day to match TCE. This comparison excludes depreciation, interest, and other costs. Sources: <a href="https://www.sec.gov/Archives/edgar/data/1434754/000131786123000006/f21523sb6k.htm" target="_blank" rel="noopener noreferrer">2022 results</a>, <a href="https://www.sec.gov/Archives/edgar/data/1434754/000131786124000007/f21324sb6k.htm" target="_blank" rel="noopener noreferrer">2023 results</a>, <a href="https://www.sec.gov/Archives/edgar/data/1434754/000131786125000010/f21925sb6k.htm" target="_blank" rel="noopener noreferrer">2024 results</a>, <a href="https://www.sec.gov/Archives/edgar/data/1434754/000131786126000008/f022326sb6k.htm" target="_blank" rel="noopener noreferrer">2025 results</a>, and <a href="https://www.sec.gov/Archives/edgar/data/1434754/000131786126000056/f111326sb6k.htm" target="_blank" rel="noopener noreferrer">Q3 2026 results</a>.</p>
+            </div>
+        </section>
+        <section class="sb-panel is-hidden" data-sb-panel="nav"></section>
+        <section class="sb-panel is-hidden" data-sb-panel="earnings"></section>
+        <section class="sb-panel is-hidden" data-sb-panel="compare"></section>
     </main>
 
     <main class="other-view is-hidden" data-app-view="other">

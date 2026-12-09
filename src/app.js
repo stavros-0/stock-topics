@@ -682,6 +682,94 @@ async function loadHomeCompanyCards() {
     }
 }
 
+async function loadSafeBulkersHomeCard() {
+    try {
+        const { periods } = await loadJson('./data/safe_bulkers.json');
+        const latest = periods.at(-1);
+        if (!latest) return;
+
+        document.querySelector('[data-home-revenue="Safe Bulkers"]').textContent = `$${latest.revenue.toFixed(2)}M`;
+        document.querySelector('[data-home-quarter="Safe Bulkers"]').textContent = latest.quarter;
+        document.querySelector('[data-home-sparkline="Safe Bulkers"]').setAttribute('points', sparklinePoints(periods.map(period => period.revenue)));
+    } catch (error) {
+        console.warn('Could not load Safe Bulkers home card', error);
+    }
+}
+
+async function loadSafeBulkersOverview() {
+    const page = document.querySelector('[data-app-view="safe-bulkers"]');
+    const errorMessage = page.querySelector('[data-sb-error]');
+    try {
+        const { fleetPeriods, periods } = await loadJson('./data/safe_bulkers.json');
+        if (selectedCompany !== 'Safe Bulkers' || activeView === 'home' || page.querySelector('[data-sb-tab="overview"]').getAttribute('aria-selected') !== 'true') return;
+        if (!fleetPeriods?.length || !periods?.length) throw new Error('No Safe Bulkers chart data');
+        const latest = fleetPeriods.at(-1);
+        page.querySelector('[data-sb-source]').href = latest.source;
+        errorMessage.classList.add('is-hidden');
+
+        activeRenderChartId = null;
+        createChart(getChartContext('sbFleetChart'), {
+            type: 'bar',
+            data: {
+                labels: fleetPeriods.map(period => period.quarter),
+                datasets: [
+                    { label: 'Total vessels', data: fleetPeriods.map(period => period.vessels), yAxisID: 'yVessels', backgroundColor: '#60a6d8', borderRadius: 4, maxBarThickness: 42 },
+                    { label: 'Vessels, net ($M)', type: 'line', data: fleetPeriods.map(period => period.vesselsNet), yAxisID: 'yValue', borderColor: '#83d6bc', backgroundColor: '#83d6bc', tension: 0.25, pointRadius: 4, borderWidth: 2 },
+                    { label: 'Average fleet age (years)', type: 'line', data: fleetPeriods.map(period => period.averageAge), yAxisID: 'yAge', borderColor: '#f3bb76', backgroundColor: '#f3bb76', tension: 0.25, pointRadius: 4, borderWidth: 2 }
+                ]
+            },
+            options: withDarkChartDefaults({
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { display: true } },
+                scales: {
+                    y: { display: false },
+                    yVessels: { type: 'linear', position: 'left', min: 0, suggestedMax: 50, title: { display: true, text: 'Vessels', color: '#60a6d8' }, ticks: { precision: 0 } },
+                    yValue: { type: 'linear', position: 'right', suggestedMin: 1000, suggestedMax: 1200, grid: { drawOnChartArea: false }, title: { display: true, text: 'Vessels, net ($M)', color: '#83d6bc' } },
+                    yAge: { type: 'linear', position: 'right', suggestedMin: 9, suggestedMax: 11, grid: { drawOnChartArea: false }, title: { display: true, text: 'Age (years)', color: '#f3bb76' } }
+                }
+            })
+        });
+
+        const dailyCoverage = periods.map(period => {
+            const vesselOpexPerAvailableDay = period.vesselOpex * 1e6 / period.availableDays;
+            const gnaPerAvailableDay = period.gna * 1e6 / period.availableDays;
+            return {
+                ...period,
+                vesselOpexPerAvailableDay,
+                gnaPerAvailableDay
+            };
+        });
+        createChart(getChartContext('sbDailyResults'), {
+            type: 'bar',
+            data: {
+                labels: dailyCoverage.map(period => period.quarter),
+                datasets: [
+                    { label: 'TCE rate', data: dailyCoverage.map(period => period.tce), backgroundColor: '#60a6d8', stack: 'tce', maxBarThickness: 34 },
+                    { label: 'Vessel opex', data: dailyCoverage.map(period => period.vesselOpexPerAvailableDay), backgroundColor: '#f3bb76', stack: 'costs', maxBarThickness: 34 },
+                    { label: 'G&A expense', data: dailyCoverage.map(period => period.gnaPerAvailableDay), backgroundColor: '#83d6bc', stack: 'costs', maxBarThickness: 34 }
+                ]
+            },
+            options: withDarkChartDefaults({
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { display: true }, tooltip: { callbacks: {
+                    label: context => `${context.dataset.label}: $${Math.round(context.parsed.y).toLocaleString()}/available day`,
+                    footer: items => {
+                        const period = dailyCoverage[items[0].dataIndex];
+                        return `Vessel opex + G&A: $${Math.round(period.vesselOpexPerAvailableDay + period.gnaPerAvailableDay).toLocaleString()}/available day`;
+                    }
+                } } },
+                scales: {
+                    x: { stacked: true },
+                    y: { stacked: true, min: 0, title: { display: true, text: 'USD per available day' }, ticks: { callback: value => `$${(value / 1000).toFixed(0)}k` } }
+                }
+            })
+        });
+    } catch (error) {
+        console.warn('Could not load Safe Bulkers overview', error);
+        errorMessage.classList.remove('is-hidden');
+    }
+}
+
 function getCoreWeaveData() {
     if (!coreweaveDataPromise) coreweaveDataPromise = loadJson('./data/coreweave.json').catch(error => {
         coreweaveDataPromise = null;
@@ -1851,6 +1939,7 @@ function setupChartPeriodControls() {
 function updateCompanyVisibility() {
     const companyTitle = document.querySelector('[data-current-company]');
     companyTitle.textContent = selectedCompany === 'Other' ? 'Earnings' : selectedCompany;
+    companyTitle.classList.toggle('sb-visually-hidden', selectedCompany === 'Safe Bulkers');
     companyTitle.classList.toggle('visually-hidden', selectedCompany === 'Fiserv');
     const companyLogo = document.querySelector('[data-company-logo]');
     const logo = {
@@ -1858,12 +1947,14 @@ function updateCompanyVisibility() {
         Starbucks: './src/assets/starbucks.svg',
         Nike: './src/assets/nike.svg',
         Meta: './src/assets/meta.svg',
-        Fiserv: './src/assets/fiserv.svg'
+        Fiserv: './src/assets/fiserv.svg',
+        'Safe Bulkers': './src/assets/safe-bulkers.png'
     }[selectedCompany];
     if (logo) companyLogo.src = logo;
     companyLogo.classList.toggle('is-hidden', selectedCompany === 'Other');
     companyLogo.classList.toggle('meta-logo', selectedCompany === 'Meta');
     companyLogo.classList.toggle('fiserv-logo', selectedCompany === 'Fiserv');
+    companyLogo.classList.toggle('sb-logo', selectedCompany === 'Safe Bulkers');
     updateRobinhoodSections();
 
     document.querySelectorAll('[data-company-only]').forEach(element => {
@@ -1872,7 +1963,7 @@ function updateCompanyVisibility() {
 }
 
 function updateViewVisibility() {
-    const visibleView = activeView === 'home' ? 'home' : selectedCompany === 'Meta' ? 'meta' : selectedCompany === 'Fiserv' ? 'fiserv' : selectedCompany === 'Other' ? 'other' : selectedCompany === 'Nike' ? activeView : 'dashboard';
+    const visibleView = activeView === 'home' ? 'home' : selectedCompany === 'Meta' ? 'meta' : selectedCompany === 'Fiserv' ? 'fiserv' : selectedCompany === 'Safe Bulkers' ? 'safe-bulkers' : selectedCompany === 'Other' ? 'other' : selectedCompany === 'Nike' ? activeView : 'dashboard';
 
     document.querySelector('[data-dashboard-controls]').classList.toggle('is-hidden', activeView === 'home');
     document.querySelectorAll('[data-app-view]').forEach(view => {
@@ -1901,6 +1992,37 @@ function updateTopNavigation() {
     });
 }
 
+function setupNavigationMenu() {
+    const nav = document.querySelector('.site-nav');
+    const toggle = nav.querySelector('[data-nav-toggle]');
+    const links = nav.querySelector('.site-nav__links');
+
+    function closeMenu() {
+        links.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+    }
+
+    toggle.addEventListener('click', () => {
+        const isOpen = links.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+    links.addEventListener('click', event => {
+        if (event.target.closest('button, a')) closeMenu();
+    });
+    document.addEventListener('click', event => {
+        if (!nav.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && links.classList.contains('is-open')) {
+            closeMenu();
+            toggle.focus();
+        }
+    });
+    window.matchMedia('(min-width: 961px)').addEventListener('change', closeMenu);
+}
+
 function setupCompanyTabs() {
     function showHome() {
         activeView = 'home';
@@ -1927,6 +2049,8 @@ function setupCompanyTabs() {
             if (selectedCompany === 'Other') {
                 if (document.querySelector('[data-other-company="CoreWeave"]').open) loadCoreWeaveDashboard();
                 if (document.querySelector('[data-other-company="C3 AI"]').open) loadC3AiDashboard();
+            } else if (selectedCompany === 'Safe Bulkers') {
+                if (document.querySelector('[data-sb-tab="overview"]').getAttribute('aria-selected') === 'true') loadSafeBulkersOverview();
             } else if (selectedCompany === 'Fiserv') {
                 loadFiservDashboard();
             } else if (selectedCompany !== 'Robinhood' && selectedCompany !== 'Meta') {
@@ -1936,6 +2060,21 @@ function setupCompanyTabs() {
             }
         });
     });
+}
+
+function setupSafeBulkersTabs() {
+    const page = document.querySelector('[data-app-view="safe-bulkers"]');
+    page.querySelectorAll('[data-sb-tab]').forEach(button => button.addEventListener('click', () => {
+        page.querySelectorAll('[data-sb-tab]').forEach(tab => {
+            const active = tab === button;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', String(active));
+        });
+        page.querySelectorAll('[data-sb-panel]').forEach(panel => {
+            panel.classList.toggle('is-hidden', panel.dataset.sbPanel !== button.dataset.sbTab);
+        });
+        if (button.dataset.sbTab === 'overview') loadSafeBulkersOverview();
+    }));
 }
 
 document.querySelector('[data-other-company="CoreWeave"]').addEventListener('toggle', event => {
@@ -3819,12 +3958,15 @@ async function loadChartData(chartId = null) {
 }
 
 setupChartContainers();
+setupNavigationMenu();
 setupRobinhoodSections();
 setupChartPeriodControls();
 setupCompanyTabs();
+setupSafeBulkersTabs();
 setupViewTabs();
 setupMetaTabs();
 loadHomeCompanyCards();
+loadSafeBulkersHomeCard();
 loadJson('./data/robinhood_metrics.json').then(loadTransactionVolumePreview).catch(showDashboardError);
 loadRotheraSnapshot().catch(showDashboardError);
 loadChainPreview();
