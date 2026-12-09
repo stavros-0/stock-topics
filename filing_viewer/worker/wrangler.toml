@@ -44,3 +44,41 @@ namespace_id = "1003"
   [ratelimits.simple]
   limit = 180
   period = 60
+
+[previews.vars]
+ALLOWED_ORIGIN = "https://stocktopics.org,https://www.stocktopics.org"
+MAX_SEC_DOWNLOADS_PER_DAY = 50
+MAX_SEC_OBJECT_BYTES = 30000000
+MAX_REQUESTS_PER_DAY = 2000
+
+[[previews.r2_buckets]]
+binding = "FILINGS"
+bucket_name = "stock-topics-filings-preview"
+
+[[previews.durable_objects.bindings]]
+name = "DOWNLOAD_BUDGET"
+class_name = "DownloadBudget"
+
+[[previews.ratelimits]]
+name = "SEARCH_LIMIT"
+namespace_id = "2001"
+
+  [previews.ratelimits.simple]
+  limit = 5
+  period = 60
+
+[[previews.ratelimits]]
+name = "ARCHIVE_LIMIT"
+namespace_id = "2002"
+
+  [previews.ratelimits.simple]
+  limit = 120
+  period = 60
+
+[[previews.ratelimits]]
+name = "GLOBAL_LIMIT"
+namespace_id = "2003"
+
+  [previews.ratelimits.simple]
+  limit = 180
+  period = 60
