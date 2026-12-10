@@ -679,5 +679,18 @@
         "FundedCustomers": 28.9,
         "EventContracts": 5.9,
         "SecuritiesLending": 34
+    },
+    {
+        "Month": "11/26",
+        "Equities": 348,
+        "Options": 271.2,
+        "Crypto": 14.9,
+        "Margin": 19.5,
+        "CashSweep": 30,
+        "PlatformAssets": 362.9,
+        "NetDeposits": 9,
+        "FundedCustomers": 28.8,
+        "EventContracts": 6.5,
+        "SecuritiesLending": 21
     }
 ]

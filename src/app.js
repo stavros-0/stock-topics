@@ -3890,13 +3890,14 @@ async function loadChartData(chartId = null) {
         options: withDarkChartDefaults()
     })
     
+    const strategiesMilestones = monthly_metrics.filter(row => Number.isFinite(row.StrategiesAUM));
     createChart(ctxBanking, {
         type: 'bar',
         data: {
-            labels: ['4/25', '9/25', '2/26', '3/26', '7/26'],
+            labels: strategiesMilestones.map(row => row.Month),
             datasets: [{
                 label: 'Robinhood Strategies AUM',
-                data: [100, 1000, 1300, 1600, 1900],
+                data: strategiesMilestones.map(row => row.StrategiesAUM),
                 borderColor: '#00C805',
                 tension: 0.3,
                 fill: true,
@@ -3912,13 +3913,17 @@ async function loadChartData(chartId = null) {
         })
     });
 
+    const bankingMilestones = monthly_metrics.flatMap(row => [
+        ...(Number.isFinite(row.BankingAUMEarlier) ? [{ label: `${row.Month} early`, value: row.BankingAUMEarlier }] : []),
+        ...(Number.isFinite(row.BankingAUM) ? [{ label: row.Month, value: row.BankingAUM }] : [])
+    ]);
     createChart(ctxBankingAUM, {
         type: 'bar',
         data: {
-            labels: ['12/25','1/26','2/26','3/26','4/26','4/26','6/26', '7/26', '8/26'],
+            labels: bankingMilestones.map(row => row.label),
             datasets: [{
                 label: 'Robinhood Banking AUM',
-                data: [100, 300, 400, 1000, 1500, 2000, 2500, 3100, 4000],
+                data: bankingMilestones.map(row => row.value),
                 borderColor: '#00C805',
                 tension: 0.3,
                 fill: true,
